@@ -1,0 +1,171 @@
+<resources>
+    <string name="app_name">AppProyecto</string>
+    <string name="title_app">¿Qué Cocino?</string>
+    <string name="badge_ai">✨ Powered by IA</string>
+    <string name="heading_main">Cocina con lo que tienes</string>
+    <string name="description_main">Escanea tu nevera con IA y encuentra recetas deliciosas al instante.</string>
+    <string name="btn_login">Iniciar sesión</string>
+    <string name="btn_signup">Crear cuenta</string>
+
+    <!-- Login Screen -->
+    <string name="welcome_back">Bienvenido de nuevo</string>
+    <string name="login_subtitle">Inicia sesión para continuar</string>
+    <string name="label_email">Correo electrónico</string>
+    <string name="hint_email">ejemplo@correo.com</string>
+    <string name="label_password">Contraseña</string>
+    <string name="label_remember_me">Recordarme</string>
+    <string name="link_forgot_password">¿Olvidaste tu contraseña?</string>
+    <string name="separator_or">o continúa con</string>
+    <string name="btn_google">Continuar con Google</string>
+    <string name="footer_no_account">¿No tienes una cuenta?</string>
+    <string name="footer_no_account_text">¿No tienes una cuenta? Crear cuenta</string>
+    <string name="hint_password">••••••••</string>
+    <string name="content_desc_back">Volver</string>
+
+    <!-- Register Screen -->
+    <string name="create_account_title">Crea tu cuenta</string>
+    <string name="create_account_subtitle">Únete y cocina de forma inteligente</string>
+    <string name="label_name">Nombre completo</string>
+    <string name="hint_name">Ana García</string>
+    <string name="hint_password_min">Minimo 8 caracteres</string>
+    <string name="label_confirm_password">Confirmar contraseña</string>
+    <string name="hint_confirm_password">Repite tu contraseña</string>
+    <string name="footer_has_account_text">¿Ya tienes cuenta? Iniciar sesión</string>
+    <string name="footer_has_account">¿Ya tienes cuenta?</string>
+    <string name="terms_full_text">Al registrarte aceptas los Términos de servicio y la Política de privacidad.</string>
+
+    <!-- Home Screen -->
+    <string name="greeting_hola">Hola, %1$s 👋</string>
+    <string name="ia_function">FUNCIÓN IA</string>
+    <string name="ia_card_title">¿Qué tienes en tu nevera hoy?</string>
+    <string name="ia_card_desc">La IA detecta alimentos automáticamente con la cámara</string>
+    <string name="btn_scan_ia">Escaneear alimentos con IA</string>
+    <string name="add_manually">+ Agregar manualmente</string>
+
+    <string name="label_ingredients">Ingredientes</string>
+    <string name="label_recipes">Recetas</string>
+    <string name="label_planned">Planeadas</string>
+
+    <string name="recent_ingredients">Ingredientes recientes</string>
+    <string name="view_all">Ver todos</string>
+    <string name="btn_search_recipes">Buscar recetas con mis ingredientes</string>
+
+    <string name="menu_inicio">Inicio</string>
+    <string name="menu_nevera">Nevera</string>
+    <string name="menu_recetas">Recetas</string>
+    <string name="menu_perfil">Perfil</string>
+
+    <!-- Profile Screen -->
+    <string name="profile_recetas">Recetas</string>
+    <string name="profile_planes">Planes</string>
+    <string name="profile_ingredientes">Ingredientes</string>
+    <string name="profile_dietary_preferences">Preferencias alimentarias</string>
+    <string name="profile_add">+ Añadir</string>
+    <string name="profile_favorites">Recetas favoritas ❤️</string>
+    <string name="profile_config">Configuración</string>
+    <string name="profile_logout">Cerrar sesión</string>
+    <string name="conf_notifications">Notificaciones</string>
+    <string name="conf_language">Idioma</string>
+    <string name="conf_privacy">Privacidad</string>
+    <string name="conf_help">Ayuda y soporte</string>
+    <string name="conf_rate">Calificar la app</string>
+
+    <!-- Nevera Screen -->
+    <string name="nevera_title">Mi nevera 🧊</string>
+    <string name="nevera_subtitle">12 ingredientes · 2 próximos a vencer</string>
+    <string name="category_dairy">Lácteos y huevos</string>
+    <string name="category_vegetables">Verduras</string>
+    <string name="category_proteins">Proteínas</string>
+    <string name="item_detail_text">%1$s · Vence en %2$d días</string>
+    <string name="item_detail_warning">%1$s · ⚠️ Vence en %2$d días</string>
+
+    <!-- Recipe Detail -->
+    <string name="recipe_tortilla_title">Tortilla de verduras</string>
+    <string name="recipe_time">20 min</string>
+    <string name="recipe_difficulty">Fácil</string>
+    <string name="recipe_servings">2 personas</string>
+    <string name="recipe_ia_status">Tienes 5 de 7 ingredientes</string>
+    <string name="recipe_ia_substatus">Solo te faltan 2 ingredientes</string>
+    <string name="recipe_available_ingredients">Ingredientes disponibles ✓</string>
+    <string name="recipe_missing_ingredients">Ingredientes faltantes ⚠️</string>
+    <string name="recipe_steps_title">Preparación paso a paso</string>
+    <string name="btn_add_to_plan">Agregar a mi plan</string>
+
+    <!-- Recipe Details data -->
+    <string name="ing_huevos">Huevos</string>
+    <string name="ing_cebolla">Cebolla</string>
+    <string name="ing_pimiento">Pimiento</string>
+    <string name="ing_ajo">Ajo</string>
+    <string name="ing_aceite">Aceite de oliva</string>
+    <string name="ing_perejil">Perejil fresco</string>
+    <string name="ing_pimenton">Pimentón ahumado</string>
+
+    <string name="qty_3uds">3 uds</string>
+    <string name="qty_1ud">1 ud</string>
+    <string name="qty_2dientes">2 dientes</string>
+    <string name="qty_2cdas">2 cdas</string>
+    <string name="qty_1manojo">1 manojo</string>
+    <string name="qty_1cdta">1 cdta</string>
+
+    <string name="step_1">Lava y pica todas las verduras en trozos pequeños.</string>
+    <string name="step_2">Calienta el aceite en una sartén antiadherente a fuego medio.</string>
+    <string name="step_3">Sofríe la cebolla y el ajo 3 min hasta que estén translúcidos.</string>
+    <string name="step_4">Añade el pimiento, salpimenta y cocina 2 min más.</string>
+    <string name="step_5">Bate los huevos en un bol, vierte sobre las verduras y cuaja a fuego bajo.</string>
+    <string name="step_6">¡Sirve caliente o a temperatura ambiente. Buen provecho!</string>
+
+    <!-- Weekly Plan Screen -->
+    <string name="plan_title">Mi plan semanal 🗓️</string>
+    <string name="day_mon">Lun</string>
+    <string name="day_tue">Mar</string>
+    <string name="day_wed">Mié</string>
+    <string name="day_thu">Jue</string>
+    <string name="day_fri">Vie</string>
+    <string name="day_sat">Sáb</string>
+    <string name="day_sun">Dom</string>
+    <string name="meal_breakfast">Desayuno</string>
+    <string name="meal_lunch">Almuerzo</string>
+    <string name="meal_dinner">Cena</string>
+    <string name="recipe_subtext">Toca para ver la receta</string>
+    <string name="summary_title">Resumen de la semana</string>
+    <string name="summary_meals">Comidas</string>
+    <string name="summary_recipes">Recetas</string>
+    <string name="summary_unplanned">Sin planear</string>
+    <string name="btn_delete">Eliminar</string>
+
+    <!-- Hardcoded symbols/values -->
+    <string name="symbol_sun">☀️</string>
+    <string name="symbol_cloud_sun">🌤️</string>
+    <string name="symbol_moon">🌙</string>
+    <string name="recipe_pollo_arroz">Pollo con arroz</string>
+    <string name="recipe_ensalada_pollo">Ensalada de pollo</string>
+    <string name="val_11">11</string>
+    <string name="val_6">6</string>
+    <string name="val_10">10</string>
+
+    <!-- AI Scanner Screen -->
+    <string name="scanner_title">Escaneando...</string>
+    <string name="ia_active">IA activa</string>
+    <string name="detected_title">Alimentos detectados (%1$d)</string>
+    <string name="detected_subtitle">Identificados por IA automáticamente</string>
+    <string name="ia_badge">IA</string>
+    <string name="certainty_text">%1$d%% certeza</string>
+    <string name="btn_add_to_fridge">Agregar alimentos a mi nevera</string>
+    <string name="label_tomato">Tomate</string>
+    <string name="label_onion">Cebolla</string>
+    <string name="label_milk">Leche</string>
+
+    <string name="content_desc_camera">Vista de cámara</string>
+    <string name="content_desc_flash">Flash</string>
+    <string name="content_desc_gallery">Galería</string>
+    <string name="label_tomato_scan">Tomate 98%</string>
+    <string name="label_onion_scan">Cebolla 94%</string>
+    <string name="label_milk_scan">Leche 87%</string>
+    <string name="tomato_certainty">98% certeza</string>
+    <string name="onion_certainty">94% certeza</string>
+    <string name="milk_certainty">87% certeza</string>
+    <string name="content_desc_available">Disponible</string>
+    <string name="content_desc_missing">Faltante</string>
+    <string name="content_desc_delete">Eliminar</string>
+    <string name="content_desc_favorite">Favorito</string>
+</resources>

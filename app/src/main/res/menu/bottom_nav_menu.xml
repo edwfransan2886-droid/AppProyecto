@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/nav_inicio"
+        android:icon="@android:drawable/ic_menu_today"
+        android:title="@string/menu_inicio" />
+    <item
+        android:id="@+id/nav_nevera"
+        android:icon="@android:drawable/ic_menu_slideshow"
+        android:title="@string/menu_nevera" />
+    <item
+        android:id="@+id/nav_recetas"
+        android:icon="@android:drawable/ic_menu_sort_by_size"
+        android:title="@string/menu_recetas" />
+    <item
+        android:id="@+id/nav_perfil"
+        android:icon="@android:drawable/ic_menu_myplaces"
+        android:title="@string/menu_perfil" />
+</menu>
