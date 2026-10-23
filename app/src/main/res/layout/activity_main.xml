@@ -24,7 +24,7 @@
     <View
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="@color/overlay_black"
+        android:background="@drawable/cocina"
         tools:layout_editor_absoluteX="114dp"
         tools:layout_editor_absoluteY="-16dp" />
 
@@ -93,7 +93,8 @@
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btn_login"
             android:layout_width="match_parent"
-            android:layout_height="60dp"
+            android:layout_height="wrap_content"
+            android:minHeight="60dp"
             android:layout_marginTop="32dp"
             android:text="@string/btn_login"
             android:textAllCaps="false"
@@ -107,7 +108,8 @@
             android:id="@+id/btn_signup"
             style="@style/Widget.MaterialComponents.Button.TextButton"
             android:layout_width="match_parent"
-            android:layout_height="60dp"
+            android:layout_height="wrap_content"
+            android:minHeight="60dp"
             android:layout_marginTop="12dp"
             android:background="@drawable/logo_background"
             android:text="@string/btn_signup"

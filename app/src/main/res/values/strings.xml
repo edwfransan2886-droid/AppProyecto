@@ -1,7 +1,6 @@
 <resources>
     <string name="app_name">AppProyecto</string>
     <string name="title_app">¿Qué Cocino?</string>
-    <string name="badge_ai">✨ Powered by IA</string>
     <string name="heading_main">Cocina con lo que tienes</string>
     <string name="description_main">Escanea tu nevera con IA y encuentra recetas deliciosas al instante.</string>
     <string name="btn_login">Iniciar sesión</string>
@@ -65,14 +64,82 @@
     <string name="profile_config">Configuración</string>
     <string name="profile_logout">Cerrar sesión</string>
     <string name="conf_notifications">Notificaciones</string>
-    <string name="conf_language">Idioma</string>
-    <string name="conf_privacy">Privacidad</string>
-    <string name="conf_help">Ayuda y soporte</string>
-    <string name="conf_rate">Calificar la app</string>
+    <string name="conf_account_privacy">Cuenta y privacidad</string>
+    <string name="conf_about">Acerca de</string>
+
+    <!-- Account & Privacy / About / Notifications -->
+    <string name="about_title">Acerca de ¿Qué Cocino?</string>
+    <string name="about_description">Tu asistente de cocina inteligente para aprovechar los ingredientes de tu nevera.</string>
+    <string name="about_credits">Créditos:</string>
+    <string name="about_credit_maps">Mapas © OpenStreetMap contributors · Tiles HOT/OSM France</string>
+    <string name="about_credit_ai">Recetas con IA de Google Gemini</string>
+    <string name="about_version">Versión %1$s</string>
+    <string name="empty_favorites_title">Aún no tienes recetas favoritas.</string>
+    <string name="empty_favorites_desc">Toca la ⭐ en una receta para guardarla.</string>
+    <string name="dialog_add_pref_title">Añadir preferencia o alergia</string>
+    <string name="dialog_add_pref_hint">Ej. Sin maní, Keto, Vegetariana</string>
+    <string name="dialog_logout_title">¿Cerrar sesión?</string>
+    <string name="dialog_logout_msg">¿Estás seguro de que deseas salir de tu cuenta?</string>
+    <string name="snack_fav_added">Receta guardada en favoritas ❤️</string>
+    <string name="snack_fav_removed">Receta eliminada de favoritas</string>
+    <string name="snack_data_cleared">Tus datos han sido borrados correctamente.</string>
+    <string name="snack_account_deleted">Cuenta eliminada correctamente.</string>
+    <string name="snack_name_updated">Nombre actualizado correctamente.</string>
+    <string name="snack_password_updated">Contraseña actualizada con éxito.</string>
+    <string name="account_info_title">Información de la cuenta</string>
+    <string name="security_title">Seguridad</string>
+    <string name="data_management_title">Gestión de datos y cuenta</string>
+    <string name="change_password_title">Cambiar contraseña</string>
+    <string name="change_password_desc">Actualiza tu contraseña de acceso</string>
+    <string name="clear_data_title">Borrar mis datos</string>
+    <string name="clear_data_desc">Elimina nevera, planes, favoritos y lista de compras</string>
+    <string name="delete_account_title">Eliminar cuenta</string>
+    <string name="delete_account_desc">Elimina permanentemente tu perfil y datos</string>
+    <string name="google_password_notice">Has iniciado sesión con Google. Tu contraseña se gestiona directamente en tu cuenta de Google.</string>
+    <string name="dialog_clear_data_msg">¿Estás seguro de que deseas borrar tu nevera, planes, favoritos y lista de compras? Esta acción no se puede deshacer.</string>
+    <string name="dialog_delete_acc_msg1">¿Deseas eliminar tu cuenta? Se borrarán todos tus datos permanentemente.</string>
+    <string name="dialog_delete_acc_msg2">Confirmación final: ¿Estás completamente seguro de eliminar tu cuenta? No podrás recuperarla.</string>
+    <string name="notif_title">Notificaciones</string>
+    <string name="notif_reminders">Recordatorios de comidas</string>
+    <string name="notif_reminders_desc">Avisos diarios para planificar tus comidas</string>
+    <string name="notif_expiry">Alertas de caducidad</string>
+    <string name="notif_expiry_desc">Notificar cuando los alimentos estén por vencer</string>
+    <string name="notif_recommendations">Sugerencias de recetas</string>
+    <string name="notif_recommendations_desc">Recibir ideas de recetas basadas en tu nevera</string>
+    <string name="label_current_password">Contraseña actual</string>
+    <string name="label_new_password">Nueva contraseña</string>
+    <string name="btn_cancel">Cancelar</string>
+    <string name="btn_accept">Aceptar</string>
+    <string name="btn_save">Guardar</string>
+
+    <!-- Shopping List & Notifications -->
+    <string name="shopping_list_title">Lista de compras 🛒</string>
+    <string name="btn_add_missing_to_shopping_list">🛒 Agregar faltantes a mi lista</string>
+    <string name="snack_missing_added_to_shopping_list">Ingredientes faltantes agregados a tu lista de compras 🛒</string>
+    <string name="empty_shopping_list_title">Tu lista de compras está vacía</string>
+    <string name="empty_shopping_list_desc">Agrega ingredientes faltantes desde una receta o añádelos manualmente aquí.</string>
+    <string name="btn_clear_bought">Borrar comprados</string>
+    <string name="dialog_clear_bought_title">¿Borrar comprados?</string>
+    <string name="dialog_clear_bought_msg">¿Deseas eliminar todos los ingredientes marcados como comprados de tu lista?</string>
+    <string name="dialog_add_to_fridge_title">¿Agregar a tu nevera?</string>
+    <string name="dialog_add_to_fridge_msg">Has marcado \'%1$s\' como comprado. ¿Quieres agregarlo a tu nevera ahora?</string>
+    <string name="btn_add_to_fridge_confirm">Sí, agregar a la nevera</string>
+    <string name="btn_add_shopping_item">+ Agregar a la lista</string>
+    <string name="hint_shopping_item_name">Nombre del ingrediente (ej. Leche)</string>
+    <string name="hint_shopping_item_qty">Cantidad (ej. 1 litro, 2 uds)</string>
+    <string name="snack_shopping_item_added">Ingrediente agregado a la lista de compras</string>
+    <string name="snack_added_to_fridge">\'%1$s\' agregado a tu nevera 🧊</string>
+    <string name="notif_perm_denied_title">Permiso de notificaciones requerido</string>
+    <string name="notif_perm_denied_msg">Para activar los avisos automáticos es necesario otorgar el permiso de notificaciones.</string>
+    <string name="notif_expiry_title">⚠️ Alimentos por vencer</string>
+    <string name="notif_expiry_body">Tienes alimentos en tu nevera próximos a vencer. ¡Aprovéchalos hoy!</string>
+    <string name="notif_plan_title">🍽️ Tu plan de hoy</string>
+    <string name="notif_plan_body">Tienes recetas planeadas para hoy. ¡Toca para ver tu menú!</string>
+    <string name="profile_shopping_list">Lista de compras</string>
 
     <!-- Nevera Screen -->
     <string name="nevera_title">Mi nevera 🧊</string>
-    <string name="nevera_subtitle">12 ingredientes · 2 próximos a vencer</string>
+    <string name="nevera_subtitle">12 ingredientes</string>
     <string name="category_dairy">Lácteos y huevos</string>
     <string name="category_vegetables">Verduras</string>
     <string name="category_proteins">Proteínas</string>
@@ -90,6 +157,7 @@
     <string name="recipe_missing_ingredients">Ingredientes faltantes ⚠️</string>
     <string name="recipe_steps_title">Preparación paso a paso</string>
     <string name="btn_add_to_plan">Agregar a mi plan</string>
+    <string name="btn_donde_comprar">🛒 ¿Dónde comprar?</string>
 
     <!-- Recipe Details data -->
     <string name="ing_huevos">Huevos</string>
@@ -167,5 +235,14 @@
     <string name="content_desc_available">Disponible</string>
     <string name="content_desc_missing">Faltante</string>
     <string name="content_desc_delete">Eliminar</string>
+    <string name="content_desc_edit">Editar</string>
+    <string name="content_desc_more_options">Más opciones</string>
     <string name="content_desc_favorite">Favorito</string>
+    <string name="snack_deleted">Eliminado</string>
+    <string name="btn_undo">Deshacer</string>
+    <string name="action_move_day">Mover a otro día</string>
+    <string name="action_delete_recipe">Eliminar receta</string>
+    <string name="hint_buscar_ingrediente">Buscar ingrediente...</string>
+    <string name="hint_nombre_producto">Nombre del producto</string>
+    <string name="hint_cantidad">Cantidad</string>
 </resources>

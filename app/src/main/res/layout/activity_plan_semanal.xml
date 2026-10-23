@@ -30,105 +30,114 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
-        <!-- Horizontal Day Selector -->
-        <HorizontalScrollView
+        <!-- Day Selector (Fits all 7 days with weight) -->
+        <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="64dp"
             android:layout_marginTop="20dp"
-            android:paddingHorizontal="24dp"
-            android:scrollbars="none"
+            android:layout_marginHorizontal="24dp"
+            android:baselineAligned="false"
+            android:orientation="horizontal"
             app:layout_constraintTop_toBottomOf="@id/tv_title">
 
+            <!-- Mon (Day 1) -->
             <LinearLayout
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal">
-
-                <!-- Mon (Selected) -->
-                <LinearLayout
-                    android:layout_width="56dp"
-                    android:layout_height="64dp"
-                    android:background="@drawable/day_selected_bg"
-                    android:gravity="center"
-                    android:orientation="vertical">
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/day_mon" android:textColor="@color/primary_green" android:textStyle="bold" />
-                    <View android:layout_width="4dp" android:layout_height="4dp" android:layout_marginTop="4dp" android:background="@drawable/day_indicator_dot" />
-                </LinearLayout>
-
-                <!-- Tue -->
-                <LinearLayout
-                    android:layout_width="56dp"
-                    android:layout_height="64dp"
-                    android:layout_marginStart="12dp"
-                    android:background="@drawable/day_unselected_bg"
-                    android:gravity="center"
-                    android:orientation="vertical">
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/day_tue" android:textColor="@color/white" />
-                    <View android:layout_width="4dp" android:layout_height="4dp" android:layout_marginTop="4dp" android:background="@drawable/day_indicator_dot" android:visibility="invisible" />
-                </LinearLayout>
-
-                <!-- Wed -->
-                <LinearLayout
-                    android:layout_width="56dp"
-                    android:layout_height="64dp"
-                    android:layout_marginStart="12dp"
-                    android:background="@drawable/day_unselected_bg"
-                    android:gravity="center"
-                    android:orientation="vertical">
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/day_wed" android:textColor="@color/white" />
-                    <View android:layout_width="4dp" android:layout_height="4dp" android:layout_marginTop="4dp" android:background="@drawable/day_indicator_dot" android:visibility="invisible" />
-                </LinearLayout>
-
-                <!-- Thu -->
-                <LinearLayout
-                    android:layout_width="56dp"
-                    android:layout_height="64dp"
-                    android:layout_marginStart="12dp"
-                    android:background="@drawable/day_unselected_bg"
-                    android:gravity="center"
-                    android:orientation="vertical">
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/day_thu" android:textColor="@color/white" />
-                    <View android:layout_width="4dp" android:layout_height="4dp" android:layout_marginTop="4dp" android:background="@drawable/day_indicator_dot" android:visibility="invisible" />
-                </LinearLayout>
-
-                <!-- Fri -->
-                <LinearLayout
-                    android:layout_width="56dp"
-                    android:layout_height="64dp"
-                    android:layout_marginStart="12dp"
-                    android:background="@drawable/day_unselected_bg"
-                    android:gravity="center"
-                    android:orientation="vertical">
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/day_fri" android:textColor="@color/white" />
-                    <View android:layout_width="4dp" android:layout_height="4dp" android:layout_marginTop="4dp" android:background="@drawable/day_indicator_dot" android:visibility="invisible" />
-                </LinearLayout>
-
-                <!-- Sat -->
-                <LinearLayout
-                    android:layout_width="56dp"
-                    android:layout_height="64dp"
-                    android:layout_marginStart="12dp"
-                    android:background="@drawable/day_unselected_bg"
-                    android:gravity="center"
-                    android:orientation="vertical">
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/day_sat" android:textColor="@color/white" />
-                    <View android:layout_width="4dp" android:layout_height="4dp" android:layout_marginTop="4dp" android:background="@drawable/day_indicator_dot" android:visibility="invisible" />
-                </LinearLayout>
-
-                <!-- Sun -->
-                <LinearLayout
-                    android:layout_width="56dp"
-                    android:layout_height="64dp"
-                    android:layout_marginStart="12dp"
-                    android:background="@drawable/day_unselected_bg"
-                    android:gravity="center"
-                    android:orientation="vertical">
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/day_sun" android:textColor="@color/white" />
-                    <View android:layout_width="4dp" android:layout_height="4dp" android:layout_marginTop="4dp" android:background="@drawable/day_indicator_dot" android:visibility="invisible" />
-                </LinearLayout>
-
+                android:id="@+id/day_1"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:background="@drawable/day_selected_bg"
+                android:gravity="center"
+                android:orientation="vertical">
+                <TextView android:id="@+id/tv_day_1" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/day_mon" android:textColor="@color/dark_green" android:textStyle="bold" />
+                <View android:id="@+id/dot_1" android:layout_width="4dp" android:layout_height="4dp" android:layout_marginTop="4dp" android:background="@drawable/day_indicator_dot" />
             </LinearLayout>
-        </HorizontalScrollView>
+
+            <!-- Tue (Day 2) -->
+            <LinearLayout
+                android:id="@+id/day_2"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:layout_marginStart="4dp"
+                android:background="@color/dark_green"
+                android:gravity="center"
+                android:orientation="vertical">
+                <TextView android:id="@+id/tv_day_2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/day_tue" android:textColor="@color/white" />
+                <View android:id="@+id/dot_2" android:layout_width="4dp" android:layout_height="4dp" android:layout_marginTop="4dp" android:background="@drawable/day_indicator_dot" android:visibility="invisible" />
+            </LinearLayout>
+
+            <!-- Wed (Day 3) -->
+            <LinearLayout
+                android:id="@+id/day_3"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:layout_marginStart="4dp"
+                android:background="@color/dark_green"
+                android:gravity="center"
+                android:orientation="vertical">
+                <TextView android:id="@+id/tv_day_3" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/day_wed" android:textColor="@color/white" />
+                <View android:id="@+id/dot_3" android:layout_width="4dp" android:layout_height="4dp" android:layout_marginTop="4dp" android:background="@drawable/day_indicator_dot" android:visibility="invisible" />
+            </LinearLayout>
+
+            <!-- Thu (Day 4) -->
+            <LinearLayout
+                android:id="@+id/day_4"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:layout_marginStart="4dp"
+                android:background="@color/dark_green"
+                android:gravity="center"
+                android:orientation="vertical">
+                <TextView android:id="@+id/tv_day_4" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/day_thu" android:textColor="@color/white" />
+                <View android:id="@+id/dot_4" android:layout_width="4dp" android:layout_height="4dp" android:layout_marginTop="4dp" android:background="@drawable/day_indicator_dot" android:visibility="invisible" />
+            </LinearLayout>
+
+            <!-- Fri (Day 5) -->
+            <LinearLayout
+                android:id="@+id/day_5"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:layout_marginStart="4dp"
+                android:background="@color/dark_green"
+                android:gravity="center"
+                android:orientation="vertical">
+                <TextView android:id="@+id/tv_day_5" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/day_fri" android:textColor="@color/white" />
+                <View android:id="@+id/dot_5" android:layout_width="4dp" android:layout_height="4dp" android:layout_marginTop="4dp" android:background="@drawable/day_indicator_dot" android:visibility="invisible" />
+            </LinearLayout>
+
+            <!-- Sat (Day 6) -->
+            <LinearLayout
+                android:id="@+id/day_6"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:layout_marginStart="4dp"
+                android:background="@color/dark_green"
+                android:gravity="center"
+                android:orientation="vertical">
+                <TextView android:id="@+id/tv_day_6" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/day_sat" android:textColor="@color/white" />
+                <View android:id="@+id/dot_6" android:layout_width="4dp" android:layout_height="4dp" android:layout_marginTop="4dp" android:background="@drawable/day_indicator_dot" android:visibility="invisible" />
+            </LinearLayout>
+
+            <!-- Sun (Day 7) -->
+            <LinearLayout
+                android:id="@+id/day_7"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:layout_marginStart="4dp"
+                android:background="@color/dark_green"
+                android:gravity="center"
+                android:orientation="vertical">
+                <TextView android:id="@+id/tv_day_7" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/day_sun" android:textColor="@color/white" />
+                <View android:id="@+id/dot_7" android:layout_width="4dp" android:layout_height="4dp" android:layout_marginTop="4dp" android:background="@drawable/day_indicator_dot" android:visibility="invisible" />
+            </LinearLayout>
+
+        </LinearLayout>
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
@@ -146,126 +155,30 @@
             android:orientation="vertical"
             android:padding="20dp">
 
-            <!-- Desayuno -->
+            <!-- Empty State Message -->
+            <TextView
+                android:id="@+id/tv_empty_planes"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:padding="32dp"
+                android:text="No tienes recetas para este día. Agrega una desde el detalle de una receta."
+                android:textColor="@color/dark_grey"
+                android:textSize="16sp"
+                android:visibility="gone"
+                tools:ignore="HardcodedText" />
+
+            <!-- Container for dynamic plan items -->
             <LinearLayout
+                android:id="@+id/container_planes"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
-                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/symbol_sun" android:textSize="20sp" tools:ignore="HardcodedText" />
-                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:text="@string/meal_breakfast" android:textColor="@color/black" android:textSize="18sp" android:textStyle="bold" />
-            </LinearLayout>
-
-            <!-- Card: Tortilla -->
-            <androidx.cardview.widget.CardView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:layout_marginBottom="24dp"
-                app:cardCornerRadius="16dp"
-                app:cardElevation="2dp">
-                <androidx.constraintlayout.widget.ConstraintLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:padding="12dp">
-
-                    <ImageView
-                        android:id="@+id/iv_meal1"
-                        android:layout_width="60dp"
-                        android:layout_height="60dp"
-                        android:background="@drawable/stat_card_green"
-                        android:contentDescription="@string/meal_breakfast"
-                        android:padding="12dp"
-                        android:src="@drawable/comida"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toTopOf="parent"
-                        app:tint="@color/primary_green" />
-                    <TextView android:id="@+id/tv_meal_title1" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="16dp" android:text="@string/recipe_tortilla_title" android:textColor="@color/black" android:textSize="16sp" android:textStyle="bold" app:layout_constraintEnd_toStartOf="@+id/btn_delete1" app:layout_constraintStart_toEndOf="@id/iv_meal1" app:layout_constraintTop_toTopOf="@id/iv_meal1" />
-                    <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="@string/recipe_subtext" android:textColor="@color/text_grey" android:textSize="13sp" app:layout_constraintEnd_toStartOf="@+id/btn_delete1" app:layout_constraintStart_toStartOf="@id/tv_meal_title1" app:layout_constraintTop_toBottomOf="@id/tv_meal_title1" />
-                    <ImageButton android:id="@+id/btn_delete1" android:layout_width="40dp" android:layout_height="40dp" android:background="@drawable/delete_button_bg" android:src="@android:drawable/ic_menu_close_clear_cancel" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintTop_toTopOf="parent" app:tint="#D32F2F" android:contentDescription="@string/btn_delete" />
-                </androidx.constraintlayout.widget.ConstraintLayout>
-            </androidx.cardview.widget.CardView>
-
-            <!-- Almuerzo -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
-                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/symbol_cloud_sun" android:textSize="20sp" tools:ignore="HardcodedText" />
-                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:text="@string/meal_lunch" android:textColor="@color/black" android:textSize="18sp" android:textStyle="bold" />
-            </LinearLayout>
-
-            <androidx.cardview.widget.CardView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:layout_marginBottom="24dp"
-                app:cardCornerRadius="16dp"
-                app:cardElevation="2dp">
-                <androidx.constraintlayout.widget.ConstraintLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:padding="12dp">
-
-                    <ImageView
-                        android:id="@+id/iv_meal2"
-                        android:layout_width="60dp"
-                        android:layout_height="60dp"
-                        android:background="@drawable/stat_card_green"
-                        android:contentDescription="@string/meal_lunch"
-                        android:padding="12dp"
-                        android:src="@drawable/comida"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toTopOf="parent"
-                        app:tint="@color/primary_green" />
-                    <TextView android:id="@+id/tv_meal_title2" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="16dp" android:text="@string/recipe_pollo_arroz" android:textColor="@color/black" android:textSize="16sp" android:textStyle="bold" app:layout_constraintEnd_toStartOf="@+id/btn_delete2" app:layout_constraintStart_toEndOf="@id/iv_meal2" app:layout_constraintTop_toTopOf="@id/iv_meal2" />
-                    <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="@string/recipe_subtext" android:textColor="@color/text_grey" android:textSize="13sp" app:layout_constraintEnd_toStartOf="@+id/btn_delete2" app:layout_constraintStart_toStartOf="@id/tv_meal_title2" app:layout_constraintTop_toBottomOf="@id/tv_meal_title2" />
-                    <ImageButton android:id="@+id/btn_delete2" android:layout_width="40dp" android:layout_height="40dp" android:background="@drawable/delete_button_bg" android:src="@android:drawable/ic_menu_close_clear_cancel" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintTop_toTopOf="parent" app:tint="#D32F2F" android:contentDescription="@string/btn_delete" />
-                </androidx.constraintlayout.widget.ConstraintLayout>
-            </androidx.cardview.widget.CardView>
-
-            <!-- Cena -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
-                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/symbol_moon" android:textSize="20sp" tools:ignore="HardcodedText" />
-                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:text="@string/meal_dinner" android:textColor="@color/black" android:textSize="18sp" android:textStyle="bold" />
-            </LinearLayout>
-
-            <androidx.cardview.widget.CardView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:layout_marginBottom="32dp"
-                app:cardCornerRadius="16dp"
-                app:cardElevation="2dp">
-                <androidx.constraintlayout.widget.ConstraintLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:padding="12dp">
-
-                    <ImageView
-                        android:id="@+id/iv_meal3"
-                        android:layout_width="60dp"
-                        android:layout_height="60dp"
-                        android:background="@drawable/stat_card_green"
-                        android:contentDescription="@string/meal_dinner"
-                        android:padding="12dp"
-                        android:src="@drawable/comida"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toTopOf="parent"
-                        app:tint="@color/primary_green" />
-                    <TextView android:id="@+id/tv_meal_title3" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="16dp" android:text="@string/recipe_ensalada_pollo" android:textColor="@color/black" android:textSize="16sp" android:textStyle="bold" app:layout_constraintEnd_toStartOf="@+id/btn_delete3" app:layout_constraintStart_toEndOf="@id/iv_meal3" app:layout_constraintTop_toTopOf="@id/iv_meal3" />
-                    <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="@string/recipe_subtext" android:textColor="@color/text_grey" android:textSize="13sp" app:layout_constraintEnd_toStartOf="@+id/btn_delete3" app:layout_constraintStart_toStartOf="@id/tv_meal_title3" app:layout_constraintTop_toBottomOf="@id/tv_meal_title3" />
-                    <ImageButton android:id="@+id/btn_delete3" android:layout_width="40dp" android:layout_height="40dp" android:background="@drawable/delete_button_bg" android:src="@android:drawable/ic_menu_close_clear_cancel" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintTop_toTopOf="parent" app:tint="#D32F2F" android:contentDescription="@string/btn_delete" />
-                </androidx.constraintlayout.widget.ConstraintLayout>
-            </androidx.cardview.widget.CardView>
+                android:orientation="vertical"
+                android:layout_marginBottom="16dp" />
 
             <!-- Summary Section -->
             <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/layout_summary"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:background="@drawable/summary_card_bg"
@@ -298,8 +211,8 @@
                         android:layout_weight="1"
                         android:gravity="center"
                         android:orientation="vertical">
-                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/val_11" android:textColor="@color/dark_green" android:textSize="24sp" android:textStyle="bold" />
-                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="@string/summary_meals" android:textColor="@color/primary_green" android:textSize="12sp" />
+                        <TextView android:id="@+id/tv_summary_meals" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0" android:textColor="@color/dark_green" android:textSize="24sp" android:textStyle="bold" tools:ignore="HardcodedText" />
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="@string/summary_meals" android:textColor="@color/dark_green" android:textSize="12sp" />
                     </LinearLayout>
 
                     <!-- Recetas -->
@@ -309,8 +222,8 @@
                         android:layout_weight="1"
                         android:gravity="center"
                         android:orientation="vertical">
-                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/val_6" android:textColor="@color/dark_green" android:textSize="24sp" android:textStyle="bold" />
-                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="@string/summary_recipes" android:textColor="@color/primary_green" android:textSize="12sp" />
+                        <TextView android:id="@+id/tv_summary_recipes" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0" android:textColor="@color/dark_green" android:textSize="24sp" android:textStyle="bold" tools:ignore="HardcodedText" />
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="@string/summary_recipes" android:textColor="@color/dark_green" android:textSize="12sp" />
                     </LinearLayout>
 
                     <!-- Sin planear -->
@@ -320,8 +233,8 @@
                         android:layout_weight="1"
                         android:gravity="center"
                         android:orientation="vertical">
-                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/val_10" android:textColor="@color/dark_green" android:textSize="24sp" android:textStyle="bold" />
-                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="@string/summary_unplanned" android:textColor="@color/primary_green" android:textSize="12sp" />
+                        <TextView android:id="@+id/tv_summary_unplanned" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0" android:textColor="@color/dark_green" android:textSize="24sp" android:textStyle="bold" tools:ignore="HardcodedText" />
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="@string/summary_unplanned" android:textColor="@color/dark_green" android:textSize="12sp" />
                     </LinearLayout>
 
                 </LinearLayout>
@@ -335,14 +248,17 @@
     <LinearLayout
         android:id="@+id/custom_bottom_nav"
         android:layout_width="match_parent"
-        android:layout_height="80dp"
-        android:background="@color/white"
+        android:layout_height="wrap_content"
+        android:minHeight="80dp"
+        android:background="@color/surface_card"
         android:elevation="16dp"
+        android:baselineAligned="false"
         android:gravity="center"
         android:orientation="horizontal"
         android:paddingBottom="4dp"
         app:layout_constraintBottom_toBottomOf="parent">
 
+        <!-- Inicio -->
         <LinearLayout
             android:id="@+id/btn_nav_inicio"
             android:layout_width="0dp"
@@ -353,12 +269,24 @@
             android:focusable="true"
             android:gravity="center"
             android:orientation="vertical">
-            <FrameLayout android:layout_width="64dp" android:layout_height="32dp" android:background="@drawable/nav_active_indicator">
-                <ImageView android:layout_width="24dp" android:layout_height="24dp" android:layout_gravity="center" android:src="@android:drawable/ic_menu_today" app:tint="@color/primary_green" android:contentDescription="@string/menu_inicio" />
-            </FrameLayout>
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="@string/menu_inicio" android:textColor="@color/primary_green" android:textSize="12sp" android:textStyle="bold" />
+
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_nav_inicio"
+                app:tint="@color/text_grey" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="@string/menu_inicio"
+                android:textColor="@color/text_grey"
+                android:textSize="12sp" />
         </LinearLayout>
 
+        <!-- Nevera -->
         <LinearLayout
             android:id="@+id/btn_nav_nevera"
             android:layout_width="0dp"
@@ -369,10 +297,24 @@
             android:focusable="true"
             android:gravity="center"
             android:orientation="vertical">
-            <ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@android:drawable/ic_menu_slideshow" app:tint="@color/text_grey" android:contentDescription="@string/menu_nevera" />
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="@string/menu_nevera" android:textColor="@color/text_grey" android:textSize="12sp" />
+
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_nav_nevera"
+                app:tint="@color/text_grey" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="@string/menu_nevera"
+                android:textColor="@color/text_grey"
+                android:textSize="12sp" />
         </LinearLayout>
 
+        <!-- Recetas (Active) -->
         <LinearLayout
             android:id="@+id/btn_nav_recetas"
             android:layout_width="0dp"
@@ -383,10 +325,24 @@
             android:focusable="true"
             android:gravity="center"
             android:orientation="vertical">
-            <ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@android:drawable/ic_menu_sort_by_size" app:tint="@color/text_grey" android:contentDescription="@string/menu_recetas" />
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="@string/menu_recetas" android:textColor="@color/text_grey" android:textSize="12sp" />
+
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_nav_recetas"
+                app:tint="@color/text_grey" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="@string/menu_recetas"
+                android:textColor="@color/text_grey"
+                android:textSize="12sp" />
         </LinearLayout>
 
+        <!-- Perfil -->
         <LinearLayout
             android:id="@+id/btn_nav_perfil"
             android:layout_width="0dp"
@@ -397,9 +353,23 @@
             android:focusable="true"
             android:gravity="center"
             android:orientation="vertical">
-            <ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@android:drawable/ic_menu_myplaces" app:tint="@color/text_grey" android:contentDescription="@string/menu_perfil" />
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="@string/menu_perfil" android:textColor="@color/text_grey" android:textSize="12sp" />
+
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_nav_perfil"
+                app:tint="@color/text_grey" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="@string/menu_perfil"
+                android:textColor="@color/text_grey"
+                android:textSize="12sp" />
         </LinearLayout>
+
     </LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

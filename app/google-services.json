@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "657397796495",
+    "firebase_url": "https://appproyecto-7553f-default-rtdb.firebaseio.com",
+    "project_id": "appproyecto-7553f",
+    "storage_bucket": "appproyecto-7553f.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:657397796495:android:8ca682215b11162bc0eafa",
+        "android_client_info": {
+          "package_name": "com.example.appproyecto"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAw1nBk5BE7Wusy0JwmmpQOgGmAuALduxs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

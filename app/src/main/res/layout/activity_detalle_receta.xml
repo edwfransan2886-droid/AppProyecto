@@ -55,7 +55,7 @@
                     android:contentDescription="Favorito"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintTop_toTopOf="parent"
-                    app:tint="@color/dark_grey" />
+                    app:tint="@color/on_light_text" />
 
             </androidx.constraintlayout.widget.ConstraintLayout>
 
@@ -66,56 +66,95 @@
                 android:orientation="vertical"
                 android:padding="20dp">
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/recipe_tortilla_title"
-                    android:textColor="@color/black"
-                    android:textSize="26sp"
-                    android:textStyle="bold" />
-
-                <!-- Badges Row -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="16dp"
+                    android:gravity="center_vertical"
                     android:orientation="horizontal">
 
                     <TextView
+                        android:id="@+id/tv_recipe_title"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/recipe_tortilla_title"
+                        android:textColor="@color/text_primary"
+                        android:textSize="24sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tv_badge_ia_generada"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:background="@drawable/badge_background"
+                        android:paddingHorizontal="8dp"
+                        android:paddingVertical="4dp"
+                        android:text="✨ Generada por IA"
+                        android:textColor="@color/white"
+                        android:textSize="12sp"
+                        android:textStyle="bold"
+                        android:visibility="gone" />
+                </LinearLayout>
+
+                <!-- Badges Row: Flow pasa las insignias a otra línea si no caben (letra grande) -->
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp">
+
+                    <androidx.constraintlayout.helper.widget.Flow
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        app:constraint_referenced_ids="tv_recipe_time,tv_recipe_difficulty,tv_recipe_personas"
+                        app:flow_horizontalBias="0"
+                        app:flow_horizontalGap="8dp"
+                        app:flow_horizontalStyle="packed"
+                        app:flow_verticalGap="8dp"
+                        app:flow_wrapMode="chain"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <TextView
+                        android:id="@+id/tv_recipe_time"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:maxLines="1"
                         android:background="@drawable/stat_card_green"
                         android:paddingHorizontal="12dp"
-                        android:paddingVertical="6dp"
+                        android:paddingVertical="8dp"
                         android:text="🕒 20 min"
                         android:textColor="@color/dark_green"
                         android:textSize="14sp"
                         android:textStyle="bold" />
 
                     <TextView
+                        android:id="@+id/tv_recipe_difficulty"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="8dp"
+                        android:maxLines="1"
                         android:background="@drawable/stat_card_green"
                         android:paddingHorizontal="12dp"
-                        android:paddingVertical="6dp"
+                        android:paddingVertical="8dp"
                         android:text="📊 Fácil"
                         android:textColor="@color/dark_green"
                         android:textSize="14sp"
                         android:textStyle="bold" />
 
                     <TextView
+                        android:id="@+id/tv_recipe_personas"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="8dp"
+                        android:maxLines="1"
                         android:background="@drawable/stat_card_green"
                         android:paddingHorizontal="12dp"
-                        android:paddingVertical="6dp"
+                        android:paddingVertical="8dp"
                         android:text="👥 2 personas"
                         android:textColor="@color/dark_green"
                         android:textSize="14sp"
                         android:textStyle="bold" />
-                </LinearLayout>
+                </androidx.constraintlayout.widget.ConstraintLayout>
 
                 <!-- AI Card -->
                 <androidx.constraintlayout.widget.ConstraintLayout
@@ -139,10 +178,11 @@
                             android:background="@drawable/circular_percentage_bg" />
 
                         <TextView
+                            android:id="@+id/tv_percentage_num"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_gravity="center"
-                            android:text="71%"
+                            android:text="0%"
                             android:textColor="@color/white"
                             android:textSize="16sp"
                             android:textStyle="bold" />
@@ -153,256 +193,147 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="16dp"
-                        android:text="@string/recipe_ia_status"
+                        android:text="Coincidencia"
                         android:textColor="@color/dark_green"
                         android:textSize="16sp"
                         android:textStyle="bold"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintStart_toEndOf="@id/fl_percentage"
-                        app:layout_constraintTop_toTopOf="@id/fl_percentage" />
+                        app:layout_constraintTop_toTopOf="parent" />
 
                     <TextView
+                        android:id="@+id/tv_ia_substatus"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="16dp"
-                        android:text="@string/recipe_ia_substatus"
-                        android:textColor="@color/text_grey"
+                        android:layout_marginTop="4dp"
+                        android:text="Tienes 0 de 0 ingredientes"
+                        android:textColor="@color/on_light_secondary"
                         android:textSize="14sp"
-                        app:layout_constraintBottom_toBottomOf="@id/fl_percentage"
                         app:layout_constraintEnd_toEndOf="parent"
-                        app:layout_constraintStart_toEndOf="@id/fl_percentage" />
+                        app:layout_constraintStart_toEndOf="@id/fl_percentage"
+                        app:layout_constraintTop_toBottomOf="@id/tv_ia_status" />
 
                 </androidx.constraintlayout.widget.ConstraintLayout>
 
                 <!-- Available Ingredients Section -->
                 <TextView
+                    android:id="@+id/tv_label_available"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="24dp"
-                    android:text="@string/recipe_available_ingredients"
-                    android:textColor="@color/black"
+                    android:text="Ingredientes disponibles ✓"
+                    android:textColor="@color/text_primary"
                     android:textSize="18sp"
                     android:textStyle="bold" />
 
                 <LinearLayout
+                    android:id="@+id/container_available_ingredients"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
-                    android:orientation="vertical">
-
-                    <!-- Huevos -->
-                    <androidx.constraintlayout.widget.ConstraintLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginVertical="6dp">
-                        <ImageView android:id="@+id/iv_check1" android:layout_width="28dp" android:layout_height="28dp" android:background="@drawable/circle_green_solid" android:padding="6dp" android:src="@drawable/ic_check_white" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" android:contentDescription="Disponible" />
-                        <ImageView android:id="@+id/iv_icon1" android:layout_width="28dp" android:layout_height="28dp" android:layout_marginStart="12dp" android:src="@drawable/huevos" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintStart_toEndOf="@id/iv_check1" app:layout_constraintTop_toTopOf="parent" android:contentDescription="@string/ing_huevos" />
-                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:text="@string/ing_huevos" android:textColor="@color/dark_grey" android:textSize="16sp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toStartOf="@+id/tv_qty1" app:layout_constraintStart_toEndOf="@id/iv_icon1" app:layout_constraintTop_toTopOf="parent" />
-                        <TextView android:id="@+id/tv_qty1" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/qty_3uds" android:textColor="@color/text_grey" android:textSize="14sp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintTop_toTopOf="parent" />
-                    </androidx.constraintlayout.widget.ConstraintLayout>
-
-                    <!-- Cebolla -->
-                    <androidx.constraintlayout.widget.ConstraintLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginVertical="6dp">
-                        <ImageView android:id="@+id/iv_check2" android:layout_width="28dp" android:layout_height="28dp" android:background="@drawable/circle_green_solid" android:padding="6dp" android:src="@drawable/ic_check_white" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" android:contentDescription="Disponible" />
-                        <ImageView android:id="@+id/iv_icon2" android:layout_width="28dp" android:layout_height="28dp" android:layout_marginStart="12dp" android:src="@drawable/cebolla" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintStart_toEndOf="@id/iv_check2" app:layout_constraintTop_toTopOf="parent" android:contentDescription="@string/ing_cebolla" />
-                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:text="@string/ing_cebolla" android:textColor="@color/dark_grey" android:textSize="16sp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toStartOf="@+id/tv_qty2" app:layout_constraintStart_toEndOf="@id/iv_icon2" app:layout_constraintTop_toTopOf="parent" />
-                        <TextView android:id="@+id/tv_qty2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/qty_1ud" android:textColor="@color/text_grey" android:textSize="14sp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintTop_toTopOf="parent" />
-                    </androidx.constraintlayout.widget.ConstraintLayout>
-
-                    <!-- Pimiento -->
-                    <androidx.constraintlayout.widget.ConstraintLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginVertical="6dp">
-                        <ImageView android:id="@+id/iv_check3" android:layout_width="28dp" android:layout_height="28dp" android:background="@drawable/circle_green_solid" android:padding="6dp" android:src="@drawable/ic_check_white" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" android:contentDescription="Disponible" />
-                        <ImageView android:id="@+id/iv_icon3" android:layout_width="28dp" android:layout_height="28dp" android:layout_marginStart="12dp" android:src="@drawable/pimiento_morron" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintStart_toEndOf="@id/iv_check3" app:layout_constraintTop_toTopOf="parent" android:contentDescription="@string/ing_pimiento" />
-                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:text="@string/ing_pimiento" android:textColor="@color/dark_grey" android:textSize="16sp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toStartOf="@+id/tv_qty3" app:layout_constraintStart_toEndOf="@id/iv_icon3" app:layout_constraintTop_toTopOf="parent" />
-                        <TextView android:id="@+id/tv_qty3" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/qty_1ud" android:textColor="@color/text_grey" android:textSize="14sp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintTop_toTopOf="parent" />
-                    </androidx.constraintlayout.widget.ConstraintLayout>
-
-                    <!-- Ajo -->
-                    <androidx.constraintlayout.widget.ConstraintLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginVertical="6dp">
-                        <ImageView android:id="@+id/iv_check4" android:layout_width="28dp" android:layout_height="28dp" android:background="@drawable/circle_green_solid" android:padding="6dp" android:src="@drawable/ic_check_white" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" android:contentDescription="Disponible" />
-
-                        <ImageView
-                            android:id="@+id/iv_icon4"
-                            android:layout_width="28dp"
-                            android:layout_height="28dp"
-                            android:layout_marginStart="12dp"
-                            android:contentDescription="@string/ing_ajo"
-                            android:src="@drawable/ajo"
-                            app:layout_constraintBottom_toBottomOf="parent"
-                            app:layout_constraintStart_toEndOf="@id/iv_check4"
-                            app:layout_constraintTop_toTopOf="parent" />
-                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:text="@string/ing_ajo" android:textColor="@color/dark_grey" android:textSize="16sp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toStartOf="@+id/tv_qty4" app:layout_constraintStart_toEndOf="@id/iv_icon4" app:layout_constraintTop_toTopOf="parent" />
-                        <TextView android:id="@+id/tv_qty4" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/qty_2dientes" android:textColor="@color/text_grey" android:textSize="14sp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintTop_toTopOf="parent" />
-                    </androidx.constraintlayout.widget.ConstraintLayout>
-
-                    <!-- Aceite -->
-                    <androidx.constraintlayout.widget.ConstraintLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginVertical="6dp">
-                        <ImageView android:id="@+id/iv_check5" android:layout_width="28dp" android:layout_height="28dp" android:background="@drawable/circle_green_solid" android:padding="6dp" android:src="@drawable/ic_check_white" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" android:contentDescription="Disponible" />
-
-                        <ImageView
-                            android:id="@+id/iv_icon5"
-                            android:layout_width="28dp"
-                            android:layout_height="28dp"
-                            android:layout_marginStart="12dp"
-                            android:contentDescription="@string/ing_aceite"
-                            android:src="@drawable/aceite_de_oliva"
-                            app:layout_constraintBottom_toBottomOf="parent"
-                            app:layout_constraintStart_toEndOf="@id/iv_check5"
-                            app:layout_constraintTop_toTopOf="parent" />
-                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:text="@string/ing_aceite" android:textColor="@color/dark_grey" android:textSize="16sp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toStartOf="@+id/tv_qty5" app:layout_constraintStart_toEndOf="@id/iv_icon5" app:layout_constraintTop_toTopOf="parent" />
-                        <TextView android:id="@+id/tv_qty5" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/qty_2cdas" android:textColor="@color/text_grey" android:textSize="14sp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintTop_toTopOf="parent" />
-                    </androidx.constraintlayout.widget.ConstraintLayout>
-
-                </LinearLayout>
+                    android:orientation="vertical" />
 
                 <!-- Missing Ingredients Section -->
                 <TextView
+                    android:id="@+id/tv_label_missing"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="24dp"
-                    android:text="@string/recipe_missing_ingredients"
-                    android:textColor="@color/black"
+                    android:text="Ingredientes faltantes ⚠️"
+                    android:textColor="@color/text_primary"
                     android:textSize="18sp"
                     android:textStyle="bold" />
 
                 <LinearLayout
+                    android:id="@+id/container_missing_ingredients"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
-                    android:orientation="vertical">
+                    android:orientation="vertical" />
 
-                    <!-- Perejil -->
-                    <androidx.constraintlayout.widget.ConstraintLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginVertical="6dp">
-                        <ImageView android:id="@+id/iv_warn1" android:layout_width="28dp" android:layout_height="28dp" android:background="@drawable/circle_orange_stroke" android:padding="6dp" android:src="@drawable/ic_warning_orange" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" android:contentDescription="Faltante" />
-
-                        <ImageView
-                            android:id="@+id/iv_icon_missing1"
-                            android:layout_width="28dp"
-                            android:layout_height="28dp"
-                            android:layout_marginStart="12dp"
-                            android:contentDescription="@string/ing_perejil"
-                            android:src="@drawable/perejil"
-                            app:layout_constraintBottom_toBottomOf="parent"
-                            app:layout_constraintStart_toEndOf="@id/iv_warn1"
-                            app:layout_constraintTop_toTopOf="parent" />
-                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:text="@string/ing_perejil" android:textColor="@color/dark_grey" android:textSize="16sp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toStartOf="@+id/tv_qty_missing1" app:layout_constraintStart_toEndOf="@id/iv_icon_missing1" app:layout_constraintTop_toTopOf="parent" />
-                        <TextView android:id="@+id/tv_qty_missing1" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/qty_1manojo" android:textColor="@color/text_grey" android:textSize="14sp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintTop_toTopOf="parent" />
-                    </androidx.constraintlayout.widget.ConstraintLayout>
-
-                    <!-- Pimentón -->
-                    <androidx.constraintlayout.widget.ConstraintLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginVertical="6dp">
-                        <ImageView android:id="@+id/iv_warn2" android:layout_width="28dp" android:layout_height="28dp" android:background="@drawable/circle_orange_stroke" android:padding="6dp" android:src="@drawable/ic_warning_orange" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" android:contentDescription="Faltante" />
-
-                        <ImageView
-                            android:id="@+id/iv_icon_missing2"
-                            android:layout_width="28dp"
-                            android:layout_height="28dp"
-                            android:layout_marginStart="12dp"
-                            android:contentDescription="@string/ing_pimenton"
-                            android:src="@drawable/pimenton_ahumado"
-                            app:layout_constraintBottom_toBottomOf="parent"
-                            app:layout_constraintStart_toEndOf="@id/iv_warn2"
-                            app:layout_constraintTop_toTopOf="parent" />
-                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:text="@string/ing_pimenton" android:textColor="@color/dark_grey" android:textSize="16sp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toStartOf="@+id/tv_qty_missing2" app:layout_constraintStart_toEndOf="@id/iv_icon_missing2" app:layout_constraintTop_toTopOf="parent" />
-                        <TextView android:id="@+id/tv_qty_missing2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/qty_1cdta" android:textColor="@color/text_grey" android:textSize="14sp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintTop_toTopOf="parent" />
-                    </androidx.constraintlayout.widget.ConstraintLayout>
-                </LinearLayout>
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_donde_comprar"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="56dp"
+                    android:layout_marginTop="16dp"
+                    android:backgroundTint="@color/primary_green"
+                    android:text="@string/btn_donde_comprar"
+                    android:textAllCaps="false"
+                    android:textColor="@color/white"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    app:cornerRadius="16dp" />
 
                 <!-- Preparation Section -->
                 <TextView
+                    android:id="@+id/tv_label_steps"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="32dp"
-                    android:text="@string/recipe_steps_title"
-                    android:textColor="@color/black"
+                    android:text="Preparación paso a paso"
+                    android:textColor="@color/text_primary"
                     android:textSize="20sp"
                     android:textStyle="bold" />
 
                 <LinearLayout
+                    android:id="@+id/layout_pasos_loading"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:gravity="center"
+                    android:orientation="horizontal"
+                    android:padding="16dp"
+                    android:visibility="gone">
+
+                    <ProgressBar
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:indeterminateTint="@color/primary_green" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:text="Generando pasos..."
+                        android:textColor="@color/text_primary"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/layout_pasos_error"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:padding="16dp"
+                    android:visibility="gone">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="No se pudieron generar los pasos de la receta."
+                        android:textColor="@color/text_grey"
+                        android:textSize="14sp" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btn_reintentar_pasos"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:text="Reintentar"
+                        app:cornerRadius="8dp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/container_steps"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
-                    android:orientation="vertical">
-
-                    <!-- Step 1 -->
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginVertical="8dp"
-                        android:orientation="horizontal">
-                        <TextView android:layout_width="32dp" android:layout_height="32dp" android:background="@drawable/step_number_bg" android:gravity="center" android:text="1" android:textColor="@color/white" android:textStyle="bold" />
-                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginStart="16dp" android:text="@string/step_1" android:textColor="@color/dark_grey" android:textSize="16sp" />
-                    </LinearLayout>
-
-                    <!-- Step 2 -->
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginVertical="8dp"
-                        android:orientation="horizontal">
-                        <TextView android:layout_width="32dp" android:layout_height="32dp" android:background="@drawable/step_number_bg" android:gravity="center" android:text="2" android:textColor="@color/white" android:textStyle="bold" />
-                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginStart="16dp" android:text="@string/step_2" android:textColor="@color/dark_grey" android:textSize="16sp" />
-                    </LinearLayout>
-
-                    <!-- Step 3 -->
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginVertical="8dp"
-                        android:orientation="horizontal">
-                        <TextView android:layout_width="32dp" android:layout_height="32dp" android:gravity="center" android:text="3" android:textColor="@color/text_grey" android:textSize="18sp" android:textStyle="bold" />
-                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginStart="16dp" android:text="@string/step_3" android:textColor="@color/dark_grey" android:textSize="16sp" />
-                    </LinearLayout>
-
-                    <!-- Step 4 -->
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginVertical="8dp"
-                        android:orientation="horizontal">
-                        <TextView android:layout_width="32dp" android:layout_height="32dp" android:gravity="center" android:text="4" android:textColor="@color/text_grey" android:textSize="18sp" android:textStyle="bold" />
-                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginStart="16dp" android:text="@string/step_4" android:textColor="@color/dark_grey" android:textSize="16sp" />
-                    </LinearLayout>
-
-                    <!-- Step 5 -->
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginVertical="8dp"
-                        android:orientation="horizontal">
-                        <TextView android:layout_width="32dp" android:layout_height="32dp" android:gravity="center" android:text="5" android:textColor="@color/text_grey" android:textSize="18sp" android:textStyle="bold" />
-                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginStart="16dp" android:text="@string/step_5" android:textColor="@color/dark_grey" android:textSize="16sp" />
-                    </LinearLayout>
-
-                    <!-- Step 6 -->
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginVertical="8dp"
-                        android:orientation="horizontal">
-                        <TextView android:layout_width="32dp" android:layout_height="32dp" android:gravity="center" android:text="6" android:textColor="@color/text_grey" android:textSize="18sp" android:textStyle="bold" />
-                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginStart="16dp" android:text="@string/step_6" android:textColor="@color/dark_grey" android:textSize="16sp" />
-                    </LinearLayout>
-
-                </LinearLayout>
+                    android:orientation="vertical" />
 
             </LinearLayout>
 
@@ -414,7 +345,7 @@
         android:id="@+id/btn_add_plan_container"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/white"
+        android:background="@color/surface_card"
         android:elevation="8dp"
         android:padding="16dp"
         app:layout_constraintBottom_toBottomOf="parent">
@@ -422,7 +353,8 @@
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btn_add_to_plan"
             android:layout_width="match_parent"
-            android:layout_height="64dp"
+            android:layout_height="wrap_content"
+            android:minHeight="64dp"
             android:text="@string/btn_add_to_plan"
             android:textAllCaps="false"
             android:textSize="18sp"

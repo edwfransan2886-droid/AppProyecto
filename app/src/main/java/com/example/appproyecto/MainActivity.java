@@ -23,5 +23,9 @@ public class MainActivity extends AppCompatActivity {
         findViewById(R.id.btn_login).setOnClickListener(v -> {
             startActivity(new Intent(MainActivity.this, InicioSesion.class));
         });
+
+        findViewById(R.id.btn_signup).setOnClickListener(v -> {
+            startActivity(new Intent(MainActivity.this, CrearCuenta.class));
+        });
     }
 }

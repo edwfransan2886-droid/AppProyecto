@@ -12,8 +12,9 @@
     <LinearLayout
         android:id="@+id/custom_bottom_nav"
         android:layout_width="match_parent"
-        android:layout_height="80dp"
-        android:background="@color/white"
+        android:layout_height="wrap_content"
+        android:minHeight="80dp"
+        android:background="@color/surface_card"
         android:elevation="16dp"
         android:gravity="center"
         android:orientation="horizontal"
@@ -41,7 +42,8 @@
                     android:layout_width="24dp"
                     android:layout_height="24dp"
                     android:layout_gravity="center"
-                    android:src="@android:drawable/ic_menu_today"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_nav_inicio"
                     app:tint="@color/primary_green" />
             </FrameLayout>
 
@@ -50,7 +52,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
                 android:text="@string/menu_inicio"
-                android:textColor="@color/primary_green"
+                android:textColor="@color/green_text"
                 android:textSize="12sp"
                 android:textStyle="bold" />
         </LinearLayout>
@@ -70,7 +72,8 @@
             <ImageView
                 android:layout_width="24dp"
                 android:layout_height="24dp"
-                android:src="@android:drawable/ic_menu_slideshow"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_nav_nevera"
                 app:tint="@color/text_grey" />
 
             <TextView
@@ -97,7 +100,8 @@
             <ImageView
                 android:layout_width="24dp"
                 android:layout_height="24dp"
-                android:src="@android:drawable/ic_menu_sort_by_size"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_nav_recetas"
                 app:tint="@color/text_grey" />
 
             <TextView
@@ -124,7 +128,8 @@
             <ImageView
                 android:layout_width="24dp"
                 android:layout_height="24dp"
-                android:src="@android:drawable/ic_menu_myplaces"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_nav_perfil"
                 app:tint="@color/text_grey" />
 
             <TextView
@@ -153,39 +158,47 @@
             <!-- Green Header -->
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:layout_width="match_parent"
-                android:layout_height="180dp"
+                android:layout_height="wrap_content"
+                android:minHeight="180dp"
                 android:background="@color/primary_green"
                 android:padding="24dp">
 
                 <TextView
                     android:id="@+id/tv_date"
-                    android:layout_width="wrap_content"
+                    android:layout_width="0dp"
+                    android:layout_marginEnd="8dp"
                     android:layout_height="wrap_content"
                     android:text="Martes, 31 agosto"
                     android:textColor="@color/white"
                     android:textSize="14sp"
+                    app:layout_constraintEnd_toStartOf="@id/iv_profile"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent" />
 
                 <TextView
                     android:id="@+id/tv_greeting"
-                    android:layout_width="wrap_content"
+                    android:layout_width="0dp"
+                    android:layout_marginEnd="8dp"
+                    android:maxLines="2"
+                    android:ellipsize="end"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
                     android:text="@string/greeting_hola"
                     android:textColor="@color/white"
                     android:textSize="28sp"
                     android:textStyle="bold"
+                    app:layout_constraintEnd_toStartOf="@id/iv_profile"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@id/tv_date"
                     tools:text="Hola, Ana 👋" />
 
                 <com.google.android.material.imageview.ShapeableImageView
                     android:id="@+id/iv_profile"
-                    android:layout_width="48dp"
-                    android:layout_height="48dp"
+                    android:layout_width="57dp"
+                    android:layout_height="62dp"
+                    android:importantForAccessibility="no"
                     android:scaleType="centerCrop"
-                    android:src="@drawable/ic_launcher_foreground"
+                    android:src="@drawable/cocinero"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintTop_toTopOf="parent"
                     app:shapeAppearanceOverlay="@style/CircleImage"
@@ -237,7 +250,6 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
-                    android:alpha="0.8"
                     android:text="@string/ia_card_desc"
                     android:textColor="@color/white"
                     android:textSize="12sp"
@@ -249,7 +261,8 @@
                     android:id="@+id/iv_ia_illustration"
                     android:layout_width="80dp"
                     android:layout_height="80dp"
-                    android:src="@android:drawable/ic_menu_camera"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/camara_fotografica"
                     app:layout_constraintBottom_toBottomOf="@id/tv_ia_desc"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintTop_toTopOf="@id/tv_ia_title"
@@ -258,7 +271,8 @@
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btn_scan"
                     android:layout_width="match_parent"
-                    android:layout_height="56dp"
+                    android:layout_height="wrap_content"
+                    android:minHeight="56dp"
                     android:layout_marginTop="20dp"
                     android:backgroundTint="@color/white"
                     android:text="@string/btn_scan_ia"
@@ -271,15 +285,19 @@
                     app:iconTint="@color/primary_green"
                     app:layout_constraintTop_toBottomOf="@id/tv_ia_desc" />
 
-                <TextView
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_add_manually"
+                    style="@style/Widget.MaterialComponents.Button.TextButton"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
+                    android:layout_marginTop="4dp"
                     android:text="@string/add_manually"
+                    android:textAllCaps="false"
                     android:textColor="@color/white"
                     android:textSize="12sp"
                     android:textStyle="bold"
                     app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="0.497"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@id/btn_scan" />
 
@@ -294,7 +312,7 @@
                 android:paddingHorizontal="24dp"
                 android:baselineAligned="false">
 
-                <!-- Stats 1 -->
+                <!-- Stats 1: Ingredientes -->
                 <LinearLayout
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
@@ -308,27 +326,28 @@
                     <ImageView
                         android:layout_width="24dp"
                         android:layout_height="24dp"
+                        android:importantForAccessibility="no"
                         android:src="@android:drawable/ic_menu_slideshow"
                         app:tint="@color/primary_green" />
 
                     <TextView
+                        android:id="@+id/tv_stat_ingredients"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="12"
-                        android:textColor="@color/primary_green"
+                        android:text="0"
+                        android:textColor="@color/dark_green"
                         android:textSize="20sp"
                         android:textStyle="bold" />
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:alpha="0.7"
                         android:text="@string/label_ingredients"
-                        android:textColor="@color/black"
+                        android:textColor="@color/on_light_text"
                         android:textSize="10sp" />
                 </LinearLayout>
 
-                <!-- Stats 2 -->
+                <!-- Stats 2: Recetas -->
                 <LinearLayout
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
@@ -342,13 +361,15 @@
                     <ImageView
                         android:layout_width="24dp"
                         android:layout_height="24dp"
+                        android:importantForAccessibility="no"
                         android:src="@android:drawable/ic_menu_sort_by_size"
                         app:tint="@color/stat_orange_text" />
 
                     <TextView
+                        android:id="@+id/tv_stat_recipes"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="8"
+                        android:text="0"
                         android:textColor="@color/stat_orange_text"
                         android:textSize="20sp"
                         android:textStyle="bold" />
@@ -356,13 +377,12 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:alpha="0.7"
                         android:text="@string/label_recipes"
-                        android:textColor="@color/black"
+                        android:textColor="@color/on_light_text"
                         android:textSize="10sp" />
                 </LinearLayout>
 
-                <!-- Stats 3 -->
+                <!-- Stats 3: Planeadas -->
                 <LinearLayout
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
@@ -376,13 +396,15 @@
                     <ImageView
                         android:layout_width="24dp"
                         android:layout_height="24dp"
+                        android:importantForAccessibility="no"
                         android:src="@android:drawable/ic_menu_today"
                         app:tint="@color/stat_purple_text" />
 
                     <TextView
+                        android:id="@+id/tv_stat_planned"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="5"
+                        android:text="0"
                         android:textColor="@color/stat_purple_text"
                         android:textSize="20sp"
                         android:textStyle="bold" />
@@ -390,9 +412,8 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:alpha="0.7"
                         android:text="@string/label_planned"
-                        android:textColor="@color/black"
+                        android:textColor="@color/on_light_text"
                         android:textSize="10sp" />
                 </LinearLayout>
             </LinearLayout>
@@ -408,236 +429,47 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/recent_ingredients"
-                    android:textColor="@color/black"
+                    android:textColor="@color/text_primary"
                     android:textSize="18sp"
                     android:textStyle="bold" />
 
                 <TextView
+                    android:id="@+id/tv_view_all_recent"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_alignParentEnd="true"
                     android:text="@string/view_all"
-                    android:textColor="@color/primary_green"
+                    android:textColor="@color/green_text"
                     android:textStyle="bold" />
             </RelativeLayout>
 
+            <!-- Empty Recent Message -->
+            <TextView
+                android:id="@+id/tv_empty_recent"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:padding="20dp"
+                android:text="Aún no has agregado ingredientes"
+                android:textColor="@color/text_grey"
+                android:textSize="14sp"
+                android:visibility="gone" />
+
             <!-- Ingredients Grid -->
             <GridLayout
+                android:id="@+id/grid_recent_ingredients"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
                 android:columnCount="3"
-                android:paddingHorizontal="24dp">
-
-                <!-- Huevos -->
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_columnWeight="1"
-                    android:layout_margin="4dp"
-                    android:background="@drawable/ingredient_item_background"
-                    android:gravity="center"
-                    android:orientation="vertical"
-                    android:padding="8dp">
-
-                    <ImageView
-                        android:layout_width="32dp"
-                        android:layout_height="32dp"
-                        android:src="@drawable/huevos"
-                        app:tint="@color/black" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp"
-                        android:text="Huevos"
-                        android:textColor="@color/black"
-                        android:textSize="12sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:alpha="0.6"
-                        android:text="6 uds"
-                        android:textSize="10sp" />
-                </LinearLayout>
-
-                <!-- Tomate -->
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_columnWeight="1"
-                    android:layout_margin="4dp"
-                    android:background="@drawable/ingredient_item_background"
-                    android:gravity="center"
-                    android:orientation="vertical"
-                    android:padding="8dp">
-
-                    <ImageView
-                        android:layout_width="32dp"
-                        android:layout_height="32dp"
-                        android:src="@drawable/tomate"
-                        app:tint="@color/black" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp"
-                        android:text="Tomate"
-                        android:textColor="@color/black"
-                        android:textSize="12sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:alpha="0.6"
-                        android:text="4 uds"
-                        android:textSize="10sp" />
-                </LinearLayout>
-
-                <!-- Cebolla -->
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_columnWeight="1"
-                    android:layout_margin="4dp"
-                    android:background="@drawable/ingredient_item_background"
-                    android:gravity="center"
-                    android:orientation="vertical"
-                    android:padding="8dp">
-
-                    <ImageView
-                        android:layout_width="32dp"
-                        android:layout_height="32dp"
-                        android:src="@drawable/cebolla"
-                        app:tint="@color/black" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp"
-                        android:text="Cebolla"
-                        android:textColor="@color/black"
-                        android:textSize="12sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:alpha="0.6"
-                        android:text="3 uds"
-                        android:textSize="10sp" />
-                </LinearLayout>
-
-                <!-- Row 2: Leche, Queso, Pimiento -->
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_columnWeight="1"
-                    android:layout_margin="4dp"
-                    android:background="@drawable/ingredient_item_background"
-                    android:gravity="center"
-                    android:orientation="vertical"
-                    android:padding="8dp">
-
-                    <ImageView
-                        android:layout_width="32dp"
-                        android:layout_height="32dp"
-                        android:src="@drawable/leche"
-                        app:tint="@color/black" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp"
-                        android:text="Leche"
-                        android:textColor="@color/black"
-                        android:textSize="12sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:alpha="0.6"
-                        android:text="1 L"
-                        android:textSize="10sp" />
-                </LinearLayout>
-
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_columnWeight="1"
-                    android:layout_margin="4dp"
-                    android:background="@drawable/ingredient_item_background"
-                    android:gravity="center"
-                    android:orientation="vertical"
-                    android:padding="8dp">
-
-                    <ImageView
-                        android:layout_width="32dp"
-                        android:layout_height="32dp"
-                        android:src="@drawable/queso"
-                        app:tint="@color/black" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp"
-                        android:text="Queso"
-                        android:textColor="@color/black"
-                        android:textSize="12sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:alpha="0.6"
-                        android:text="200 g"
-                        android:textSize="10sp" />
-                </LinearLayout>
-
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_columnWeight="1"
-                    android:layout_margin="4dp"
-                    android:background="@drawable/ingredient_item_background"
-                    android:gravity="center"
-                    android:orientation="vertical"
-                    android:padding="8dp">
-
-                    <ImageView
-                        android:layout_width="32dp"
-                        android:layout_height="32dp"
-                        android:src="@drawable/pimiento_morron"
-                        app:tint="@color/black" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp"
-                        android:text="Pimiento"
-                        android:textColor="@color/black"
-                        android:textSize="12sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:alpha="0.6"
-                        android:text="2 uds"
-                        android:textSize="10sp" />
-                </LinearLayout>
-
-            </GridLayout>
+                android:paddingHorizontal="24dp" />
 
             <!-- Search Button -->
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btn_search"
                 android:layout_width="match_parent"
-                android:layout_height="56dp"
+                android:layout_height="wrap_content"
+                android:minHeight="56dp"
                 android:layout_margin="24dp"
                 android:backgroundTint="@color/light_green"
                 android:text="@string/btn_search_recipes"

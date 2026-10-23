@@ -1,0 +1,58 @@
+﻿{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.4 2390de5a",
+  "osm3s": {
+    "timestamp_osm_base": "2026-10-22T16:42:53Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 4360417889,
+  "lat": 8.3098621,
+  "lon": -73.6113499,
+  "tags": {
+    "name": "supervisor tiendas olímpicas",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "way",
+  "id": 114594462,
+  "center": {
+    "lat": 8.3100262,
+    "lon": -73.6208184
+  },
+  "tags": {
+    "name": "CENTRO COMERCIAL SANTA MARIA",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "way",
+  "id": 114603798,
+  "center": {
+    "lat": 8.3082973,
+    "lon": -73.6100182
+  },
+  "tags": {
+    "name": "CC Buturama",
+    "shop": "mall"
+  }
+},
+{
+  "type": "way",
+  "id": 114603832,
+  "center": {
+    "lat": 8.3093827,
+    "lon": -73.6141625
+  },
+  "tags": {
+    "name": "La Quinta",
+    "shop": "supermarket"
+  }
+}
+
+  ]
+}

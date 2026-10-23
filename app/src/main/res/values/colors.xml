@@ -8,22 +8,22 @@
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
     <color name="background_light">#F8F9F8</color>
-    <color name="primary_green">#2D8A45</color>
+    <color name="primary_green">#2A8241</color>
     <color name="dark_green">#1B5E20</color>
     <color name="ia_card_green">#2E7D32</color>
-    <color name="percentage_green">#2D8A45</color>
-    <color name="percentage_orange">#E65100</color>
+    <color name="percentage_green">#2A8241</color>
+    <color name="percentage_orange">#B23C00</color>
     <color name="difficulty_green_bg">#D5F0DA</color>
     <color name="difficulty_orange_bg">#FFF3E0</color>
-    <color name="chip_inactive">#4DFFFFFF</color>
+    <color name="chip_inactive">#1B5E20</color>
     <color name="time_badge_bg">#80000000</color>
     <color name="stat_green_bg">#E8F5E9</color>
     <color name="stat_orange_bg">#FFF3E0</color>
     <color name="stat_purple_bg">#F3E5F5</color>
-    <color name="stat_orange_text">#F57C00</color>
+    <color name="stat_orange_text">#B45309</color>
     <color name="stat_purple_text">#7B1FA2</color>
     <color name="light_green">#D5F0DA</color>
-    <color name="button_green">#2D8A45</color>
+    <color name="button_green">#2A8241</color>
     <color name="text_grey">#666666</color>
     <color name="border_grey">#E0E0E0</color>
     <color name="dark_grey">#333333</color>
@@ -41,4 +41,11 @@
     <color name="ia_status_bg">#4D000000</color>
     <color name="category_badge_bg">#F0F0F0</color>
     <color name="action_icon_bg">#F5F5F7</color>
+    <color name="surface_card">#FFFFFF</color>
+    <color name="text_primary">#000000</color>
+    <!-- Verde para TEXTOS sobre fondos claros/superficie (en modo oscuro se aclara) -->
+    <color name="green_text">#2A8241</color>
+    <!-- Textos sobre fondos pastel que se mantienen claros también en modo oscuro -->
+    <color name="on_light_text">#1F1F1F</color>
+    <color name="on_light_secondary">#555555</color>
 </resources>

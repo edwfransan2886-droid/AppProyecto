@@ -12,31 +12,37 @@
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/header"
         android:layout_width="match_parent"
-        android:layout_height="140dp"
+        android:layout_height="wrap_content"
+        android:minHeight="140dp"
         android:background="@color/primary_green"
         android:padding="24dp"
         app:layout_constraintTop_toTopOf="parent">
 
         <TextView
             android:id="@+id/tv_title"
-            android:layout_width="wrap_content"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:layout_marginEnd="8dp"
+            android:ellipsize="end"
+            android:maxLines="2"
             android:text="Mi nevera 🧊"
             android:textColor="@color/white"
             android:textSize="28sp"
             android:textStyle="bold"
+            app:layout_constraintEnd_toStartOf="@id/btn_search"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
         <TextView
             android:id="@+id/tv_subtitle"
-            android:layout_width="wrap_content"
+            android:layout_width="0dp"
+            android:layout_marginEnd="8dp"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
-            android:alpha="0.8"
-            android:text="12 ingredientes · 2 próximos a vencer"
+            android:text="@string/nevera_subtitle"
             android:textColor="@color/white"
             android:textSize="14sp"
+            app:layout_constraintEnd_toStartOf="@id/btn_search"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/tv_title" />
 
@@ -56,14 +62,16 @@
     <LinearLayout
         android:id="@+id/custom_bottom_nav"
         android:layout_width="match_parent"
-        android:layout_height="80dp"
-        android:background="@color/white"
+        android:layout_height="wrap_content"
+        android:minHeight="80dp"
+        android:background="@color/surface_card"
         android:elevation="16dp"
         android:gravity="center"
         android:orientation="horizontal"
         android:paddingBottom="4dp"
         app:layout_constraintBottom_toBottomOf="parent">
 
+        <!-- Inicio -->
         <LinearLayout
             android:id="@+id/btn_nav_inicio"
             android:layout_width="0dp"
@@ -74,10 +82,24 @@
             android:focusable="true"
             android:gravity="center"
             android:orientation="vertical">
-            <ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@android:drawable/ic_menu_today" app:tint="@color/text_grey" />
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Inicio" android:textColor="@color/text_grey" android:textSize="12sp" />
+
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_nav_inicio"
+                app:tint="@color/text_grey" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="@string/menu_inicio"
+                android:textColor="@color/text_grey"
+                android:textSize="12sp" />
         </LinearLayout>
 
+        <!-- Nevera (Active) -->
         <LinearLayout
             android:id="@+id/btn_nav_nevera"
             android:layout_width="0dp"
@@ -88,12 +110,32 @@
             android:focusable="true"
             android:gravity="center"
             android:orientation="vertical">
-            <FrameLayout android:layout_width="64dp" android:layout_height="32dp" android:background="@drawable/nav_active_indicator">
-                <ImageView android:layout_width="24dp" android:layout_height="24dp" android:layout_gravity="center" android:src="@android:drawable/ic_menu_slideshow" app:tint="@color/primary_green" />
+
+            <FrameLayout
+                android:layout_width="64dp"
+                android:layout_height="32dp"
+                android:background="@drawable/nav_active_indicator">
+
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_gravity="center"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_nav_nevera"
+                    app:tint="@color/primary_green" />
             </FrameLayout>
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Nevera" android:textColor="@color/primary_green" android:textSize="12sp" android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="@string/menu_nevera"
+                android:textColor="@color/green_text"
+                android:textSize="12sp"
+                android:textStyle="bold" />
         </LinearLayout>
 
+        <!-- Recetas -->
         <LinearLayout
             android:id="@+id/btn_nav_recetas"
             android:layout_width="0dp"
@@ -104,10 +146,24 @@
             android:focusable="true"
             android:gravity="center"
             android:orientation="vertical">
-            <ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@android:drawable/ic_menu_sort_by_size" app:tint="@color/text_grey" />
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Recetas" android:textColor="@color/text_grey" android:textSize="12sp" />
+
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_nav_recetas"
+                app:tint="@color/text_grey" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="@string/menu_recetas"
+                android:textColor="@color/text_grey"
+                android:textSize="12sp" />
         </LinearLayout>
 
+        <!-- Perfil -->
         <LinearLayout
             android:id="@+id/btn_nav_perfil"
             android:layout_width="0dp"
@@ -118,9 +174,23 @@
             android:focusable="true"
             android:gravity="center"
             android:orientation="vertical">
-            <ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@android:drawable/ic_menu_myplaces" app:tint="@color/text_grey" />
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Perfil" android:textColor="@color/text_grey" android:textSize="12sp" />
+
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_nav_perfil"
+                app:tint="@color/text_grey" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="@string/menu_perfil"
+                android:textColor="@color/text_grey"
+                android:textSize="12sp" />
         </LinearLayout>
+
     </LinearLayout>
 
     <!-- Scrollable Content -->
@@ -137,96 +207,40 @@
             android:orientation="vertical"
             android:padding="20dp">
 
-            <!-- Category: Lácteos y huevos -->
-            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:layout_marginBottom="12dp" android:orientation="horizontal">
-                <ImageView android:layout_width="20dp" android:layout_height="20dp" android:src="@android:drawable/ic_menu_slideshow" app:tint="@color/dark_grey" />
-                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:text="Lácteos y huevos" android:textColor="@color/black" android:textSize="18sp" android:textStyle="bold" />
-                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:background="@drawable/category_badge_background" android:paddingHorizontal="8dp" android:paddingVertical="2dp" android:text="3" android:textColor="@color/text_grey" android:textSize="12sp" />
+            <!-- Empty State View -->
+            <LinearLayout
+                android:id="@+id/layout_empty_nevera"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:paddingVertical="40dp"
+                android:paddingHorizontal="20dp"
+                android:visibility="gone">
+
+                <ImageView
+                    android:layout_width="64dp"
+                    android:layout_height="64dp"
+                    android:src="@android:drawable/ic_menu_slideshow"
+                    app:tint="@color/text_grey"
+                    android:contentDescription="Nevera vacía" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:gravity="center"
+                    android:text="Tu nevera está vacía.\nAgrega ingredientes con el botón de cámara o manualmente."
+                    android:textColor="@color/text_grey"
+                    android:textSize="16sp" />
             </LinearLayout>
 
-            <!-- Huevos -->
-            <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp" android:background="@drawable/ingredient_card_background" android:padding="12dp">
-                <FrameLayout android:id="@+id/icon_bg_1" android:layout_width="48dp" android:layout_height="48dp" android:background="@drawable/stat_card_green" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" app:layout_constraintBottom_toBottomOf="parent"><ImageView android:layout_width="28dp" android:layout_height="28dp" android:layout_gravity="center" android:src="@drawable/huevos" /></FrameLayout>
-                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="16dp" android:orientation="vertical" app:layout_constraintStart_toEndOf="@id/icon_bg_1" app:layout_constraintTop_toTopOf="parent" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toStartOf="@+id/actions_1"><TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Huevos" android:textColor="@color/black" android:textSize="16sp" android:textStyle="bold" /><TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="6 uds · Vence en 5 días" android:textColor="@color/text_grey" android:textSize="12sp" /></LinearLayout>
-                <LinearLayout android:id="@+id/actions_1" android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintTop_toTopOf="parent" app:layout_constraintBottom_toBottomOf="parent"><ImageButton android:layout_width="36dp" android:layout_height="36dp" android:background="@drawable/action_button_background" android:src="@android:drawable/ic_menu_edit" android:layout_marginEnd="8dp" app:tint="@color/text_grey" /><ImageButton android:layout_width="36dp" android:layout_height="36dp" android:background="@drawable/action_button_background" android:src="@android:drawable/ic_menu_delete" app:tint="@color/text_grey" /></LinearLayout>
-            </androidx.constraintlayout.widget.ConstraintLayout>
-
-            <!-- Leche (Warning) -->
-            <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp" android:background="@drawable/ingredient_card_warning_background" android:padding="12dp">
-                <FrameLayout android:id="@+id/icon_bg_2" android:layout_width="48dp" android:layout_height="48dp" android:background="@color/white" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" app:layout_constraintBottom_toBottomOf="parent"><ImageView android:layout_width="28dp" android:layout_height="28dp" android:layout_gravity="center" android:src="@drawable/leche" /></FrameLayout>
-                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="16dp" android:orientation="vertical" app:layout_constraintStart_toEndOf="@id/icon_bg_2" app:layout_constraintTop_toTopOf="parent" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toStartOf="@+id/actions_2"><TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Leche" android:textColor="@color/black" android:textSize="16sp" android:textStyle="bold" /><TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="1 L · ⚠️ Vence en 2 días" android:textColor="#D32F2F" android:textSize="12sp" /></LinearLayout>
-                <LinearLayout android:id="@+id/actions_2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintTop_toTopOf="parent" app:layout_constraintBottom_toBottomOf="parent"><ImageButton android:layout_width="36dp" android:layout_height="36dp" android:background="@drawable/action_button_background" android:src="@android:drawable/ic_menu_edit" android:layout_marginEnd="8dp" app:tint="@color/text_grey" /><ImageButton android:layout_width="36dp" android:layout_height="36dp" android:background="@drawable/action_button_background" android:src="@android:drawable/ic_menu_delete" app:tint="@color/text_grey" /></LinearLayout>
-            </androidx.constraintlayout.widget.ConstraintLayout>
-
-            <!-- Queso -->
-            <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp" android:background="@drawable/ingredient_card_background" android:padding="12dp">
-                <FrameLayout android:id="@+id/icon_bg_3" android:layout_width="48dp" android:layout_height="48dp" android:background="@drawable/stat_card_green" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" app:layout_constraintBottom_toBottomOf="parent"><ImageView android:layout_width="28dp" android:layout_height="28dp" android:layout_gravity="center" android:src="@drawable/queso" /></FrameLayout>
-                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="16dp" android:orientation="vertical" app:layout_constraintStart_toEndOf="@id/icon_bg_3" app:layout_constraintTop_toTopOf="parent" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toStartOf="@+id/actions_3"><TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Queso" android:textColor="@color/black" android:textSize="16sp" android:textStyle="bold" /><TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="200 g · Vence en 7 días" android:textColor="@color/text_grey" android:textSize="12sp" /></LinearLayout>
-                <LinearLayout android:id="@+id/actions_3" android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintTop_toTopOf="parent" app:layout_constraintBottom_toBottomOf="parent"><ImageButton android:layout_width="36dp" android:layout_height="36dp" android:background="@drawable/action_button_background" android:src="@android:drawable/ic_menu_edit" android:layout_marginEnd="8dp" app:tint="@color/text_grey" /><ImageButton android:layout_width="36dp" android:layout_height="36dp" android:background="@drawable/action_button_background" android:src="@android:drawable/ic_menu_delete" app:tint="@color/text_grey" /></LinearLayout>
-            </androidx.constraintlayout.widget.ConstraintLayout>
-
-            <!-- Category: Verduras -->
-            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:layout_marginTop="20dp" android:layout_marginBottom="12dp" android:orientation="horizontal">
-                <ImageView android:layout_width="20dp" android:layout_height="20dp" android:src="@android:drawable/ic_menu_slideshow" app:tint="@color/dark_grey" />
-                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:text="Verduras" android:textColor="@color/black" android:textSize="18sp" android:textStyle="bold" />
-                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:background="@drawable/category_badge_background" android:paddingHorizontal="8dp" android:paddingVertical="2dp" android:text="3" android:textColor="@color/text_grey" android:textSize="12sp" />
-            </LinearLayout>
-
-            <!-- Tomate -->
-            <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp" android:background="@drawable/ingredient_card_background" android:padding="12dp">
-                <FrameLayout android:id="@+id/icon_bg_4" android:layout_width="48dp" android:layout_height="48dp" android:background="@drawable/stat_card_green" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" app:layout_constraintBottom_toBottomOf="parent"><ImageView android:layout_width="28dp" android:layout_height="28dp" android:layout_gravity="center" android:src="@drawable/tomate" /></FrameLayout>
-                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="16dp" android:orientation="vertical" app:layout_constraintStart_toEndOf="@id/icon_bg_4" app:layout_constraintTop_toTopOf="parent" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toStartOf="@+id/actions_4"><TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Tomate" android:textColor="@color/black" android:textSize="16sp" android:textStyle="bold" /><TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="4 uds · Vence en 4 días" android:textColor="@color/text_grey" android:textSize="12sp" /></LinearLayout>
-                <LinearLayout android:id="@+id/actions_4" android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintTop_toTopOf="parent" app:layout_constraintBottom_toBottomOf="parent"><ImageButton android:layout_width="36dp" android:layout_height="36dp" android:background="@drawable/action_button_background" android:src="@android:drawable/ic_menu_edit" android:layout_marginEnd="8dp" app:tint="@color/text_grey" /><ImageButton android:layout_width="36dp" android:layout_height="36dp" android:background="@drawable/action_button_background" android:src="@android:drawable/ic_menu_delete" app:tint="@color/text_grey" /></LinearLayout>
-            </androidx.constraintlayout.widget.ConstraintLayout>
-
-            <!-- Cebolla -->
-            <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp" android:background="@drawable/ingredient_card_background" android:padding="12dp">
-                <FrameLayout android:id="@+id/icon_bg_5" android:layout_width="48dp" android:layout_height="48dp" android:background="@drawable/stat_card_green" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" app:layout_constraintBottom_toBottomOf="parent"><ImageView android:layout_width="28dp" android:layout_height="28dp" android:layout_gravity="center" android:src="@drawable/cebolla" /></FrameLayout>
-                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="16dp" android:orientation="vertical" app:layout_constraintStart_toEndOf="@id/icon_bg_5" app:layout_constraintTop_toTopOf="parent" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toStartOf="@+id/actions_5"><TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Cebolla" android:textColor="@color/black" android:textSize="16sp" android:textStyle="bold" /><TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="3 uds · Vence en 14 días" android:textColor="@color/text_grey" android:textSize="12sp" /></LinearLayout>
-                <LinearLayout android:id="@+id/actions_5" android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintTop_toTopOf="parent" app:layout_constraintBottom_toBottomOf="parent"><ImageButton android:layout_width="36dp" android:layout_height="36dp" android:background="@drawable/action_button_background" android:src="@android:drawable/ic_menu_edit" android:layout_marginEnd="8dp" app:tint="@color/text_grey" /><ImageButton android:layout_width="36dp" android:layout_height="36dp" android:background="@drawable/action_button_background" android:src="@android:drawable/ic_menu_delete" app:tint="@color/text_grey" /></LinearLayout>
-            </androidx.constraintlayout.widget.ConstraintLayout>
-
-            <!-- Pimiento -->
-            <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp" android:background="@drawable/ingredient_card_background" android:padding="12dp">
-                <FrameLayout android:id="@+id/icon_bg_6" android:layout_width="48dp" android:layout_height="48dp" android:background="@drawable/stat_card_green" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" app:layout_constraintBottom_toBottomOf="parent"><ImageView android:layout_width="28dp" android:layout_height="28dp" android:layout_gravity="center" android:src="@drawable/pimiento_morron" /></FrameLayout>
-                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="16dp" android:orientation="vertical" app:layout_constraintStart_toEndOf="@id/icon_bg_6" app:layout_constraintTop_toTopOf="parent" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toStartOf="@+id/actions_6"><TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Pimiento" android:textColor="@color/black" android:textSize="16sp" android:textStyle="bold" /><TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="2 uds · Vence en 6 días" android:textColor="@color/text_grey" android:textSize="12sp" /></LinearLayout>
-                <LinearLayout android:id="@+id/actions_6" android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintTop_toTopOf="parent" app:layout_constraintBottom_toBottomOf="parent"><ImageButton android:layout_width="36dp" android:layout_height="36dp" android:background="@drawable/action_button_background" android:src="@android:drawable/ic_menu_edit" android:layout_marginEnd="8dp" app:tint="@color/text_grey" /><ImageButton android:layout_width="36dp" android:layout_height="36dp" android:background="@drawable/action_button_background" android:src="@android:drawable/ic_menu_delete" app:tint="@color/text_grey" /></LinearLayout>
-            </androidx.constraintlayout.widget.ConstraintLayout>
-
-            <!-- Category: Proteínas -->
-            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:layout_marginTop="20dp" android:layout_marginBottom="12dp" android:orientation="horizontal">
-                <ImageView android:layout_width="20dp" android:layout_height="20dp" android:src="@android:drawable/ic_menu_slideshow" app:tint="@color/dark_grey" />
-                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:text="Proteínas" android:textColor="@color/black" android:textSize="18sp" android:textStyle="bold" />
-                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:background="@drawable/category_badge_background" android:paddingHorizontal="8dp" android:paddingVertical="2dp" android:text="2" android:textColor="@color/text_grey" android:textSize="12sp" />
-            </LinearLayout>
-
-            <!-- Pollo (Warning) -->
-            <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp" android:background="@drawable/ingredient_card_warning_background" android:padding="12dp">
-                <FrameLayout android:id="@+id/icon_bg_7" android:layout_width="48dp" android:layout_height="48dp" android:background="@color/white" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" app:layout_constraintBottom_toBottomOf="parent">
-
-                    <ImageView
-                        android:layout_width="28dp"
-                        android:layout_height="28dp"
-                        android:layout_gravity="center"
-                        android:src="@drawable/pollo" /></FrameLayout>
-                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="16dp" android:orientation="vertical" app:layout_constraintStart_toEndOf="@id/icon_bg_7" app:layout_constraintTop_toTopOf="parent" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toStartOf="@+id/actions_7"><TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Pollo" android:textColor="@color/black" android:textSize="16sp" android:textStyle="bold" /><TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="500 g · ⚠️ Vence en 1 día" android:textColor="#D32F2F" android:textSize="12sp" /></LinearLayout>
-                <LinearLayout android:id="@+id/actions_7" android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintTop_toTopOf="parent" app:layout_constraintBottom_toBottomOf="parent"><ImageButton android:layout_width="36dp" android:layout_height="36dp" android:background="@drawable/action_button_background" android:src="@android:drawable/ic_menu_edit" android:layout_marginEnd="8dp" app:tint="@color/text_grey" /><ImageButton android:layout_width="36dp" android:layout_height="36dp" android:background="@drawable/action_button_background" android:src="@android:drawable/ic_menu_delete" app:tint="@color/text_grey" /></LinearLayout>
-            </androidx.constraintlayout.widget.ConstraintLayout>
-
-            <!-- Ternera (Warning) -->
-            <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp" android:background="@drawable/ingredient_card_warning_background" android:padding="12dp">
-                <FrameLayout android:id="@+id/icon_bg_8" android:layout_width="48dp" android:layout_height="48dp" android:background="@color/white" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" app:layout_constraintBottom_toBottomOf="parent">
-
-                    <ImageView
-                        android:layout_width="28dp"
-                        android:layout_height="28dp"
-                        android:layout_gravity="center"
-                        android:src="@drawable/filete_de_ternera" />
-                </FrameLayout>
-                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="16dp" android:orientation="vertical" app:layout_constraintStart_toEndOf="@id/icon_bg_8" app:layout_constraintTop_toTopOf="parent" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toStartOf="@+id/actions_8"><TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Ternera" android:textColor="@color/black" android:textSize="16sp" android:textStyle="bold" /><TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="300 g · ⚠️ Vence en 1 día" android:textColor="#D32F2F" android:textSize="12sp" /></LinearLayout>
-                <LinearLayout android:id="@+id/actions_8" android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintTop_toTopOf="parent" app:layout_constraintBottom_toBottomOf="parent"><ImageButton android:layout_width="36dp" android:layout_height="36dp" android:background="@drawable/action_button_background" android:src="@android:drawable/ic_menu_edit" android:layout_marginEnd="8dp" app:tint="@color/text_grey" /><ImageButton android:layout_width="36dp" android:layout_height="36dp" android:background="@drawable/action_button_background" android:src="@android:drawable/ic_menu_delete" app:tint="@color/text_grey" /></LinearLayout>
-
-            </androidx.constraintlayout.widget.ConstraintLayout>
+            <!-- Dynamic Container for Ingredients -->
+            <LinearLayout
+                android:id="@+id/container_ingredientes"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
 
             <View android:layout_width="match_parent" android:layout_height="100dp" />
         </LinearLayout>
@@ -245,7 +259,13 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:strokeWidth="0dp">
-        <ImageView android:layout_width="32dp" android:layout_height="32dp" android:layout_gravity="center" android:src="@android:drawable/ic_menu_camera" app:tint="@color/white" />
+        <ImageView
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:layout_gravity="center"
+            android:contentDescription="@string/content_desc_camera"
+            android:src="@android:drawable/ic_menu_camera"
+            app:tint="@color/white" />
     </com.google.android.material.card.MaterialCardView>
 
 </androidx.constraintlayout.widget.ConstraintLayout>
