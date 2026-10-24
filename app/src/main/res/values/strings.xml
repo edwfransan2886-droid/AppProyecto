@@ -63,6 +63,9 @@
     <string name="profile_favorites">Recetas favoritas ❤️</string>
     <string name="profile_config">Configuración</string>
     <string name="profile_logout">Cerrar sesión</string>
+    <string name="perfil_modo_oscuro">Modo oscuro</string>
+    <string name="perfil_modo_oscuro_on">Modo oscuro activado</string>
+    <string name="perfil_modo_oscuro_off">Modo claro activado</string>
     <string name="conf_notifications">Notificaciones</string>
     <string name="conf_account_privacy">Cuenta y privacidad</string>
     <string name="conf_about">Acerca de</string>

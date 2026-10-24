@@ -1,6 +1,8 @@
 package com.example.appproyecto;
 
 import android.content.Intent;
+import android.content.SharedPreferences;
+import android.content.res.Configuration;
 import android.os.Bundle;
 import android.text.InputType;
 import android.view.LayoutInflater;
@@ -14,6 +16,7 @@ import androidx.activity.EdgeToEdge;
 import androidx.activity.OnBackPressedCallback;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.app.AppCompatDelegate;
 import androidx.core.content.ContextCompat;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
@@ -22,6 +25,7 @@ import androidx.core.view.WindowInsetsCompat;
 import com.google.android.material.chip.Chip;
 import com.google.android.material.chip.ChipGroup;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+import com.google.android.material.materialswitch.MaterialSwitch;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
 import com.google.firebase.auth.FirebaseAuth;
@@ -45,6 +49,8 @@ public class Perfil extends AppCompatActivity {
     private Chip chipAddPreference;
     private LinearLayout containerFavorites, layoutEmptyFavorites;
     private View rowConfNotifications, rowConfAccount, rowConfAbout;
+    private View rowModoOscuro;
+    private MaterialSwitch switchModoOscuro;
 
     private DatabaseReference userRef, neveraRef, recetasIaRef, planesRef, prefRef, favRef;
     private ValueEventListener userListener, neveraListener, recetasIaListener, planesListener, prefListener, favListener;
@@ -98,6 +104,31 @@ public class Perfil extends AppCompatActivity {
         rowConfAccount = findViewById(R.id.row_conf_account);
         rowConfAbout = findViewById(R.id.row_conf_about);
 
+        rowModoOscuro = findViewById(R.id.row_modo_oscuro);
+        switchModoOscuro = findViewById(R.id.switch_modo_oscuro);
+
+        if (switchModoOscuro != null && rowModoOscuro != null) {
+            SharedPreferences prefs = getSharedPreferences("app_prefs", MODE_PRIVATE);
+            boolean isDark;
+            if (prefs.contains("modo_oscuro")) {
+                isDark = prefs.getBoolean("modo_oscuro", false);
+            } else {
+                int currentNightMode = getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK;
+                isDark = (currentNightMode == Configuration.UI_MODE_NIGHT_YES);
+            }
+
+            switchModoOscuro.setChecked(isDark);
+            actualizarAccesibilidadModoOscuro(isDark);
+
+            switchModoOscuro.setOnCheckedChangeListener((buttonView, isChecked) -> {
+                prefs.edit().putBoolean("modo_oscuro", isChecked).apply();
+                actualizarAccesibilidadModoOscuro(isChecked);
+                AppCompatDelegate.setDefaultNightMode(isChecked ? AppCompatDelegate.MODE_NIGHT_YES : AppCompatDelegate.MODE_NIGHT_NO);
+            });
+
+            rowModoOscuro.setOnClickListener(v -> switchModoOscuro.toggle());
+        }
+
         if (tvProfilePlansCount != null) {
             tvProfilePlansCount.setOnClickListener(v -> startActivity(new Intent(this, Plan_semanal.class)));
             View parent = (View) tvProfilePlansCount.getParent();
@@ -108,6 +139,16 @@ public class Perfil extends AppCompatActivity {
 
         if (chipAddPreference != null) {
             chipAddPreference.setOnClickListener(v -> abrirDialogoAddPreferencia());
+        }
+    }
+
+    private void actualizarAccesibilidadModoOscuro(boolean isChecked) {
+        String stateDescription = getString(isChecked ? R.string.perfil_modo_oscuro_on : R.string.perfil_modo_oscuro_off);
+        if (rowModoOscuro != null) {
+            rowModoOscuro.setContentDescription(stateDescription);
+        }
+        if (switchModoOscuro != null) {
+            switchModoOscuro.setContentDescription(stateDescription);
         }
     }
 
