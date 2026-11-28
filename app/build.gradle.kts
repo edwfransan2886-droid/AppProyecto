@@ -57,6 +57,14 @@ dependencies {
     implementation(libs.constraintlayout)
     implementation(libs.material)
 
+    // Splash screen (pantalla de carga animada)
+    implementation(libs.core.splashscreen)
+
+    // Iniciar sesión con Google (Credential Manager)
+    implementation(libs.credentials)
+    implementation(libs.credentials.play.services.auth)
+    implementation(libs.googleid)
+
     // CameraX
     val cameraxVersion = "1.4.1"
     implementation("androidx.camera:camera-core:$cameraxVersion")

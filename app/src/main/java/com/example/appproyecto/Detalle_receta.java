@@ -273,6 +273,12 @@ public class Detalle_receta extends AppCompatActivity {
     }
 
     private void mostrarErrorPasos() {
+        TextView tvPasosError = findViewById(R.id.tv_pasos_error);
+        if (tvPasosError != null) {
+            tvPasosError.setText(AvisoConexion.hayInternetVerificado()
+                    ? R.string.error_pasos_receta
+                    : R.string.sin_conexion_pasos);
+        }
         if (layoutPasosLoading != null) layoutPasosLoading.setVisibility(View.GONE);
         if (layoutPasosError != null) layoutPasosError.setVisibility(View.VISIBLE);
         if (containerSteps != null) containerSteps.setVisibility(View.GONE);

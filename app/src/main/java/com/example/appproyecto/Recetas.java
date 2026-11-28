@@ -271,6 +271,16 @@ public class Recetas extends AppCompatActivity {
     private void solicitarGeneracionRecetas(boolean forceRefresh) {
         if (isGenerating) return;
 
+        // Sin internet no se pueden crear recetas nuevas: se muestran las guardadas
+        if (forceRefresh && !AvisoConexion.hayInternetVerificado()) {
+            android.widget.Toast.makeText(this, R.string.sin_conexion_recetas_nuevas, android.widget.Toast.LENGTH_LONG).show();
+            forceRefresh = false;
+            if (!loadedIaRecipes.isEmpty()) {
+                recalcularYOrdenarRecetas();
+                return;
+            }
+        }
+
         if (userFridgeIngredientsRaw.isEmpty()) {
             mostrarNeveraVacia();
             return;

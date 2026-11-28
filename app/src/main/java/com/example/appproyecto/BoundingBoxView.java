@@ -71,6 +71,8 @@ public class BoundingBoxView extends View {
         int viewHeight = getHeight();
 
         for (DetectedBox box : boxes) {
+            // Sin recuadro (la IA no lo envió): no se dibuja nada en la esquina
+            if (box.xMax <= box.xMin || box.yMax <= box.yMin) continue;
             float left = (box.xMin / 1000f) * viewWidth;
             float top = (box.yMin / 1000f) * viewHeight;
             float right = (box.xMax / 1000f) * viewWidth;

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Cámara con destello (escáner con IA): cámara blanca + insignia blanca con estrella verde -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="32dp"
+    android:height="32dp"
+    android:viewportWidth="32"
+    android:viewportHeight="32">
+    <group
+        android:scaleX="1.1"
+        android:scaleY="1.1"
+        android:translateX="0.6"
+        android:translateY="5">
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:pathData="M14.12,4l1.83,2L20,6v12L4,18L4,6h4.05l1.83,-2h4.24M15,2L9,2L7.17,4L4,4c-1.1,0 -2,0.9 -2,2v12c0,1.1 0.9,2 2,2h16c1.1,0 2,-0.9 2,-2L22,6c0,-1.1 -0.9,-2 -2,-2h-3.17L15,2zM12,9c1.65,0 3,1.35 3,3s-1.35,3 -3,3 -3,-1.35 -3,-3 1.35,-3 3,-3m0,-2c-2.76,0 -5,2.24 -5,5s2.24,5 5,5 5,-2.24 5,-5 -2.24,-5 -5,-5z" />
+    </group>
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M26,7m-5.5,0a5.5,5.5 0,1 1,11 0a5.5,5.5 0,1 1,-11 0" />
+    <path
+        android:fillColor="@color/primary_green"
+        android:pathData="M26,3.2Q26.6,6.4 29.8,7Q26.6,7.6 26,10.8Q25.4,7.6 22.2,7Q25.4,6.4 26,3.2z" />
+</vector>

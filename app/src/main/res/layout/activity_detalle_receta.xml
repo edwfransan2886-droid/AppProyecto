@@ -39,7 +39,7 @@
                     android:layout_height="48dp"
                     android:layout_margin="16dp"
                     android:background="@drawable/translucent_button_bg"
-                    android:src="@android:drawable/ic_menu_revert"
+                    android:src="@drawable/ic_atras"
                     android:contentDescription="@string/content_desc_back"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent"
@@ -55,7 +55,7 @@
                     android:contentDescription="Favorito"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintTop_toTopOf="parent"
-                    app:tint="@color/on_light_text" />
+                    app:tint="@color/texto_oscuro_fijo" />
 
             </androidx.constraintlayout.widget.ConstraintLayout>
 
@@ -125,7 +125,7 @@
                         android:paddingHorizontal="12dp"
                         android:paddingVertical="8dp"
                         android:text="🕒 20 min"
-                        android:textColor="@color/dark_green"
+                        android:textColor="@color/green_text_strong"
                         android:textSize="14sp"
                         android:textStyle="bold" />
 
@@ -138,7 +138,7 @@
                         android:paddingHorizontal="12dp"
                         android:paddingVertical="8dp"
                         android:text="📊 Fácil"
-                        android:textColor="@color/dark_green"
+                        android:textColor="@color/green_text_strong"
                         android:textSize="14sp"
                         android:textStyle="bold" />
 
@@ -151,7 +151,7 @@
                         android:paddingHorizontal="12dp"
                         android:paddingVertical="8dp"
                         android:text="👥 2 personas"
-                        android:textColor="@color/dark_green"
+                        android:textColor="@color/green_text_strong"
                         android:textSize="14sp"
                         android:textStyle="bold" />
                 </androidx.constraintlayout.widget.ConstraintLayout>
@@ -194,7 +194,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginStart="16dp"
                         android:text="Coincidencia"
-                        android:textColor="@color/dark_green"
+                        android:textColor="@color/green_text_strong"
                         android:textSize="16sp"
                         android:textStyle="bold"
                         app:layout_constraintEnd_toEndOf="parent"
@@ -313,9 +313,11 @@
                     android:visibility="gone">
 
                     <TextView
+                        android:id="@+id/tv_pasos_error"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="No se pudieron generar los pasos de la receta."
+                        android:gravity="center"
+                        android:text="@string/error_pasos_receta"
                         android:textColor="@color/text_grey"
                         android:textSize="14sp" />
 

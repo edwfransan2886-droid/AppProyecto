@@ -13,7 +13,7 @@
         android:id="@+id/header"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/primary_green"
+        android:background="@color/header_green"
         android:padding="20dp"
         app:layout_constraintTop_toTopOf="parent">
 
@@ -388,7 +388,7 @@
                 android:background="@drawable/recipe_detail_ia_card_bg"
                 android:padding="12dp"
                 android:text="Mostrando recetas sugeridas"
-                android:textColor="@color/dark_green"
+                android:textColor="@color/green_text_strong"
                 android:textSize="14sp"
                 android:textStyle="bold"
                 android:visibility="gone" />

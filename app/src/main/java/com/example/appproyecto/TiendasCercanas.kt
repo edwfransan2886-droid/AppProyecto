@@ -4,15 +4,16 @@ import android.Manifest
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.graphics.Paint
 import android.location.Location
 import android.location.LocationManager
-import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.os.CancellationSignal
 import android.os.Handler
 import android.os.Looper
 import android.provider.Settings
+import android.transition.TransitionManager
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
@@ -25,6 +26,8 @@ import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
+import androidx.constraintlayout.widget.ConstraintLayout
+import androidx.constraintlayout.widget.ConstraintSet
 import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
@@ -32,24 +35,39 @@ import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.button.MaterialButton
+import com.google.android.material.button.MaterialButtonToggleGroup
+import com.google.android.material.card.MaterialCardView
 import com.google.android.material.chip.Chip
 import com.google.android.material.floatingactionbutton.FloatingActionButton
+import com.google.android.material.shape.CornerFamily
 import com.google.android.material.snackbar.Snackbar
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import okhttp3.Request
+import org.json.JSONObject
 import org.osmdroid.config.Configuration
 import org.osmdroid.events.MapListener
 import org.osmdroid.events.ScrollEvent
 import org.osmdroid.events.ZoomEvent
 import org.osmdroid.tileprovider.tilesource.XYTileSource
+import org.osmdroid.util.BoundingBox
 import org.osmdroid.util.GeoPoint
 import org.osmdroid.views.MapView
 import org.osmdroid.views.overlay.Marker
+import org.osmdroid.views.overlay.Polyline
 import org.osmdroid.views.overlay.mylocation.GpsMyLocationProvider
 import org.osmdroid.views.overlay.mylocation.MyLocationNewOverlay
 import java.io.File
 import java.text.Normalizer
+import java.text.SimpleDateFormat
+import java.util.Date
 import java.util.Locale
 
 class TiendasCercanas : AppCompatActivity() {
@@ -71,6 +89,30 @@ class TiendasCercanas : AppCompatActivity() {
     private lateinit var chipTienda: Chip
     private lateinit var chipCarniceria: Chip
     private lateinit var chipFruteria: Chip
+
+    // Ruta "Cómo llegar" dentro de la app (panel inferior con 4 modos)
+    private enum class ModoRuta(val perfil: String, val factorTiempo: Double, val aproximado: Boolean) {
+        PIE("routed-foot", 1.0, false),
+        BICI("routed-bike", 1.0, false),
+        MOTO("routed-car", 0.85, true),   // OSRM no tiene perfil de moto: ruta de carro, tiempo estimado
+        CARRO("routed-car", 1.0, false)
+    }
+
+    private lateinit var rootLayout: ConstraintLayout
+    private val constraintsOriginales = ConstraintSet()
+    private lateinit var panelRuta: MaterialCardView
+    private lateinit var tvRutaTiempo: TextView
+    private lateinit var tvRutaDetalle: TextView
+    private lateinit var tvRutaDestino: TextView
+    private lateinit var tvRutaTipo: TextView
+    private lateinit var toggleModoRuta: MaterialButtonToggleGroup
+    private lateinit var tvAttribution: TextView
+    private val botonesModo = mutableMapOf<ModoRuta, MaterialButton>()
+    private var rutasPorModo: Map<ModoRuta, Ruta?> = emptyMap()
+    private var modoRuta = ModoRuta.PIE
+    private var rutaOverlay: Polyline? = null
+    private var rutaJob: Job? = null
+    private var tiendaRuta: OverpassRepository.StoreItem? = null
 
     private var myLocationOverlay: MyLocationNewOverlay? = null
     private var userLocation: Location? = null
@@ -180,10 +222,42 @@ class TiendasCercanas : AppCompatActivity() {
         }
 
         recyclerTiendas.layoutManager = LinearLayoutManager(this)
-        tiendasAdapter = TiendasAdapter(displayedStores, missingIngredientsList) { store ->
-            centerMapOnStore(store)
-        }
+        tiendasAdapter = TiendasAdapter(
+            displayedStores,
+            missingIngredientsList,
+            onItemClick = { store -> centerMapOnStore(store) },
+            onComoLlegar = { store -> mostrarRuta(store) }
+        )
         recyclerTiendas.adapter = tiendasAdapter
+
+        // Panel inferior de ruta
+        rootLayout = findViewById(R.id.main)
+        constraintsOriginales.clone(rootLayout)
+        panelRuta = findViewById(R.id.panel_ruta)
+        val radio = 24f * resources.displayMetrics.density
+        panelRuta.shapeAppearanceModel = panelRuta.shapeAppearanceModel.toBuilder()
+            .setTopLeftCorner(CornerFamily.ROUNDED, radio)
+            .setTopRightCorner(CornerFamily.ROUNDED, radio)
+            .setBottomLeftCornerSize(0f)
+            .setBottomRightCornerSize(0f)
+            .build()
+        tvRutaTiempo = findViewById(R.id.tv_ruta_tiempo)
+        tvRutaDetalle = findViewById(R.id.tv_ruta_detalle)
+        tvRutaDestino = findViewById(R.id.tv_ruta_destino)
+        tvRutaTipo = findViewById(R.id.tv_ruta_tipo)
+        tvAttribution = findViewById(R.id.tv_attribution)
+        toggleModoRuta = findViewById(R.id.toggle_modo_ruta)
+        botonesModo[ModoRuta.PIE] = findViewById(R.id.btn_modo_pie)
+        botonesModo[ModoRuta.BICI] = findViewById(R.id.btn_modo_bici)
+        botonesModo[ModoRuta.MOTO] = findViewById(R.id.btn_modo_moto)
+        botonesModo[ModoRuta.CARRO] = findViewById(R.id.btn_modo_carro)
+        findViewById<ImageButton>(R.id.btn_cerrar_ruta).setOnClickListener { cerrarRuta() }
+        toggleModoRuta.addOnButtonCheckedListener { _, checkedId, isChecked ->
+            if (isChecked) {
+                modoRuta = botonesModo.entries.firstOrNull { it.value.id == checkedId }?.key ?: ModoRuta.PIE
+                aplicarModoRuta()
+            }
+        }
 
         fabLocate.setOnClickListener {
             userLocation?.let { loc ->
@@ -429,26 +503,38 @@ class TiendasCercanas : AppCompatActivity() {
 
         searchJob?.cancel()
         searchJob = lifecycleScope.launch {
-            try {
-                val userAgent = Configuration.getInstance().userAgentValue
-                val stores = OverpassRepository.fetchStores(
-                    applicationContext,
-                    loc.latitude,
-                    loc.longitude,
-                    userAgent,
-                    onLocalLoaded = { localStores ->
-                        lifecycleScope.launch(Dispatchers.Main) {
-                            updateStoreListAndUI(localStores, loc)
+            val userAgent = Configuration.getInstance().userAgentValue
+            var intento = 0
+            // Reintenta automáticamente hasta obtener respuesta (sin mostrar mensaje de error).
+            // Se detiene solo al salir de la pantalla o al hacer una nueva búsqueda.
+            while (isActive) {
+                try {
+                    val stores = OverpassRepository.fetchStores(
+                        applicationContext,
+                        loc.latitude,
+                        loc.longitude,
+                        userAgent,
+                        onLocalLoaded = { localStores ->
+                            lifecycleScope.launch(Dispatchers.Main) {
+                                updateStoreListAndUI(localStores, loc)
+                            }
                         }
+                    )
+                    updateStoreListAndUI(stores, loc)
+                    return@launch
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    intento++
+                    // Espera creciente entre intentos: 2 s, 4 s, 8 s y luego 15 s
+                    val espera = minOf(2000L shl (intento - 1).coerceAtMost(3), 15000L)
+                    Log.w("TiendasPerf", "Intento $intento falló (${e.message}). Reintentando en $espera ms")
+                    if (allStores.isEmpty()) {
+                        showLoading(true)   // sigue mostrando "Buscando tiendas cerca de ti..."
+                    } else {
+                        hideAllStates()     // conserva las tiendas que ya se ven
                     }
-                )
-
-                updateStoreListAndUI(stores, loc)
-            } catch (e: Exception) {
-                if (allStores.isEmpty()) {
-                    showErrorState()
-                } else {
-                    hideAllStates()
+                    delay(espera)
                 }
             }
         }
@@ -471,6 +557,8 @@ class TiendasCercanas : AppCompatActivity() {
     }
 
     private fun checkMapMovement() {
+        // Mientras se muestra una ruta no se ofrece "Buscar en esta zona"
+        if (::panelRuta.isInitialized && panelRuta.visibility == View.VISIBLE) return
         val last = lastQueriedLocation ?: return
         val center = mapView.mapCenter
         val centerLoc = Location("center").apply {
@@ -597,6 +685,178 @@ class TiendasCercanas : AppCompatActivity() {
         layoutError.visibility = View.GONE
     }
 
+    // ---------- "Cómo llegar" dentro de la app (ruta OSRM sobre OpenStreetMap) ----------
+
+    private data class Ruta(val puntos: List<GeoPoint>, val metros: Double, val segundos: Double)
+
+    private fun nombreModo(modo: ModoRuta): String = getString(
+        when (modo) {
+            ModoRuta.PIE -> R.string.ruta_a_pie
+            ModoRuta.BICI -> R.string.ruta_bici
+            ModoRuta.MOTO -> R.string.ruta_moto
+            ModoRuta.CARRO -> R.string.ruta_carro
+        }
+    )
+
+    private fun mostrarRuta(store: OverpassRepository.StoreItem) {
+        val origen = userLocation
+        if (origen == null) {
+            Snackbar.make(findViewById(R.id.main), getString(R.string.ruta_sin_ubicacion), Snackbar.LENGTH_LONG).show()
+            return
+        }
+
+        tiendaRuta = store
+        rutasPorModo = emptyMap()
+
+        // Destino
+        tvRutaDestino.text = store.name
+        val encontrables = missingIngredientsList.filter { ing -> store.type in getShopTypesForIngredient(ing) }
+        tvRutaTipo.text = if (encontrables.isNotEmpty()) {
+            getString(R.string.ruta_puedes_encontrar, store.type, encontrables.joinToString(", "))
+        } else store.type
+
+        // Estado "calculando"
+        tvRutaTiempo.text = getString(R.string.ruta_calculando)
+        tvRutaDetalle.text = ""
+        for ((modo, boton) in botonesModo) {
+            boton.text = "${nombreModo(modo)}\n…"
+            boton.contentDescription = nombreModo(modo)
+        }
+        mostrarPanelRuta(true)
+
+        rutaJob?.cancel()
+        rutaJob = lifecycleScope.launch {
+            // Se piden en paralelo a pie, bici y carro (la moto usa la ruta del carro)
+            val perfiles = ModoRuta.values().map { it.perfil }.distinct()
+            val resultados = perfiles.map { perfil ->
+                async(Dispatchers.IO) {
+                    perfil to pedirRuta(origen.latitude, origen.longitude, store.lat, store.lon, perfil)
+                }
+            }.awaitAll().toMap()
+            if (tiendaRuta != store) return@launch
+
+            rutasPorModo = ModoRuta.values().associateWith { modo ->
+                resultados[modo.perfil]?.let { it.copy(segundos = it.segundos * modo.factorTiempo) }
+            }
+
+            for ((modo, boton) in botonesModo) {
+                val ruta = rutasPorModo[modo]
+                val tiempo = if (ruta != null) {
+                    (if (modo.aproximado) "≈" else "") + formatDuracion(ruta.segundos)
+                } else getString(R.string.ruta_sin_ruta)
+                boton.text = "${nombreModo(modo)}\n$tiempo"
+                boton.contentDescription = "${nombreModo(modo)}, $tiempo"
+            }
+            aplicarModoRuta()
+        }
+    }
+
+    /** Muestra en el mapa y en el panel la ruta del modo seleccionado. */
+    private fun aplicarModoRuta() {
+        if (tiendaRuta == null || rutasPorModo.isEmpty()) return
+        val ruta = rutasPorModo[modoRuta]
+        if (ruta == null || ruta.puntos.size < 2) {
+            rutaOverlay?.let { mapView.overlays.remove(it) }
+            rutaOverlay = null
+            mapView.invalidate()
+            tvRutaTiempo.text = getString(R.string.ruta_sin_ruta)
+            tvRutaDetalle.text = getString(R.string.ruta_error)
+            return
+        }
+        dibujarRuta(ruta.puntos)
+        tvRutaTiempo.text = (if (modoRuta.aproximado) "≈ " else "") + formatDuracion(ruta.segundos)
+        val llegada = SimpleDateFormat("h:mm a", Locale("es", "CO"))
+            .format(Date(System.currentTimeMillis() + (ruta.segundos * 1000).toLong()))
+        tvRutaDetalle.text = getString(R.string.ruta_detalle, formatDistance(ruta.metros.toFloat()), llegada)
+    }
+
+    /** Abre/cierra el panel inferior; mientras está abierto el mapa crece hasta el borde del panel. */
+    private fun mostrarPanelRuta(mostrar: Boolean) {
+        TransitionManager.beginDelayedTransition(rootLayout)
+        if (mostrar) {
+            val set = ConstraintSet()
+            set.clone(constraintsOriginales)
+            set.constrainHeight(R.id.map_container, ConstraintSet.MATCH_CONSTRAINT)
+            set.constrainDefaultHeight(R.id.map_container, ConstraintSet.MATCH_CONSTRAINT_SPREAD)
+            set.connect(R.id.map_container, ConstraintSet.BOTTOM, R.id.panel_ruta, ConstraintSet.TOP)
+            set.setVisibility(R.id.panel_ruta, View.VISIBLE)
+            set.applyTo(rootLayout)
+            tvAttribution.visibility = View.GONE   // el crédito de OSM se muestra dentro del panel
+            btnSearchThisArea.visibility = View.GONE
+        } else {
+            constraintsOriginales.applyTo(rootLayout)
+            panelRuta.visibility = View.GONE
+            tvAttribution.visibility = View.VISIBLE
+        }
+    }
+
+    /** Pide la ruta por calles al servicio OSRM de OpenStreetMap (FOSSGIS). Devuelve null si falla. */
+    private fun pedirRuta(latOrigen: Double, lonOrigen: Double, latDestino: Double, lonDestino: Double, perfil: String): Ruta? {
+        val url = "https://routing.openstreetmap.de/$perfil/route/v1/driving/" +
+                "$lonOrigen,$latOrigen;$lonDestino,$latDestino?overview=full&geometries=geojson"
+        return try {
+            val request = Request.Builder()
+                .url(url)
+                .header("User-Agent", Configuration.getInstance().userAgentValue)
+                .build()
+            OkHttpProvider.client.newCall(request).execute().use { response ->
+                if (!response.isSuccessful) return null
+                val body = response.body?.string() ?: return null
+                val json = JSONObject(body)
+                if (json.optString("code") != "Ok") return null
+                val route = json.getJSONArray("routes").getJSONObject(0)
+                val coords = route.getJSONObject("geometry").getJSONArray("coordinates")
+                val puntos = ArrayList<GeoPoint>(coords.length())
+                for (i in 0 until coords.length()) {
+                    val c = coords.getJSONArray(i)
+                    puntos.add(GeoPoint(c.getDouble(1), c.getDouble(0)))
+                }
+                Ruta(puntos, route.getDouble("distance"), route.getDouble("duration"))
+            }
+        } catch (e: Exception) {
+            Log.e("TiendasRuta", "Error calculando ruta ($perfil): ${e.message}")
+            null
+        }
+    }
+
+    private fun dibujarRuta(puntos: List<GeoPoint>) {
+        rutaOverlay?.let { mapView.overlays.remove(it) }
+        val density = resources.displayMetrics.density
+        val linea = Polyline(mapView).apply {
+            setPoints(puntos)
+            outlinePaint.color = ContextCompat.getColor(this@TiendasCercanas, R.color.primary_green)
+            outlinePaint.strokeWidth = 6f * density
+            outlinePaint.strokeCap = Paint.Cap.ROUND
+            outlinePaint.strokeJoin = Paint.Join.ROUND
+            outlinePaint.isAntiAlias = true
+        }
+        // Debajo de los marcadores y de la ubicación del usuario
+        mapView.overlays.add(0, linea)
+        rutaOverlay = linea
+        mapView.invalidate()
+
+        // Ajusta el zoom cuando termine la animación del panel (el mapa cambia de tamaño)
+        val caja = BoundingBox.fromGeoPoints(puntos)
+        mapView.postDelayed({
+            mapView.zoomToBoundingBox(caja.increaseByScale(1.3f), true, (48 * density).toInt())
+        }, 350)
+    }
+
+    private fun cerrarRuta() {
+        rutaJob?.cancel()
+        tiendaRuta = null
+        rutasPorModo = emptyMap()
+        rutaOverlay?.let { mapView.overlays.remove(it) }
+        rutaOverlay = null
+        mostrarPanelRuta(false)
+        mapView.invalidate()
+    }
+
+    private fun formatDuracion(segundos: Double): String {
+        val minutos = Math.round(segundos / 60.0).toInt().coerceAtLeast(1)
+        return if (minutos >= 60) "${minutos / 60} h ${minutos % 60} min" else "$minutos min"
+    }
+
     override fun onResume() {
         super.onResume()
         mapView.onResume()
@@ -611,6 +871,7 @@ class TiendasCercanas : AppCompatActivity() {
         super.onDestroy()
         locationTimeoutRunnable?.let { locationHandler.removeCallbacks(it) }
         searchJob?.cancel()
+        rutaJob?.cancel()
     }
 
     companion object {
@@ -643,7 +904,8 @@ class TiendasCercanas : AppCompatActivity() {
     class TiendasAdapter(
         private val stores: List<OverpassRepository.StoreItem>,
         private val missingIngredientsList: List<String>,
-        private val onItemClick: (OverpassRepository.StoreItem) -> Unit
+        private val onItemClick: (OverpassRepository.StoreItem) -> Unit,
+        private val onComoLlegar: (OverpassRepository.StoreItem) -> Unit
     ) : RecyclerView.Adapter<TiendasAdapter.ViewHolder>() {
 
         class ViewHolder(view: View) : RecyclerView.ViewHolder(view) {
@@ -692,16 +954,9 @@ class TiendasCercanas : AppCompatActivity() {
                 onItemClick(store)
             }
 
+            // "Cómo llegar": muestra la ruta dentro de la app (sin abrir Google Maps)
             holder.btnComoLlegar.setOnClickListener {
-                val context = holder.itemView.context
-                val uriStr = "geo:0,0?q=${store.lat},${store.lon}(${Uri.encode(store.name)})"
-                val intent = Intent(Intent.ACTION_VIEW, Uri.parse(uriStr))
-                try {
-                    context.startActivity(intent)
-                } catch (e: Exception) {
-                    val webIntent = Intent(Intent.ACTION_VIEW, Uri.parse("https://www.openstreetmap.org/directions?to=${store.lat},${store.lon}"))
-                    context.startActivity(webIntent)
-                }
+                onComoLlegar(store)
             }
         }
 

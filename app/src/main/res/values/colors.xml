@@ -48,4 +48,37 @@
     <!-- Textos sobre fondos pastel que se mantienen claros también en modo oscuro -->
     <color name="on_light_text">#1F1F1F</color>
     <color name="on_light_secondary">#555555</color>
+
+    <!-- Iconos del menú de Perfil (opción B) -->
+    <color name="menu_compras_fondo">#FFF1E0</color>
+    <color name="menu_compras_icono">#E07B00</color>
+    <color name="menu_oscuro_fondo">#EEEAFB</color>
+    <color name="menu_oscuro_icono">#6A4FC7</color>
+    <color name="menu_notif_fondo">#FFF6D6</color>
+    <color name="menu_notif_icono">#C08A00</color>
+    <color name="menu_cuenta_fondo">#E3F0FC</color>
+    <color name="menu_cuenta_icono">#1F6FC5</color>
+    <color name="menu_acerca_fondo">#DDF4EE</color>
+    <color name="menu_acerca_icono">#0F8A6A</color>
+
+    <!-- Botones editar / eliminar de la Nevera -->
+    <color name="boton_editar_fondo">#E3F0FC</color>
+    <color name="boton_editar_icono">#1F6FC5</color>
+    <color name="boton_eliminar_fondo">#FDE7E7</color>
+    <color name="boton_eliminar_icono">#D33A3A</color>
+
+    <!-- Modo oscuro opción A (en modo claro mantienen los colores de siempre) -->
+    <color name="header_green">#2A8241</color>
+    <color name="green_text_strong">#1B5E20</color>
+    <color name="stat_green_borde">#E8F5E9</color>
+    <color name="stat_orange_borde">#FFF3E0</color>
+    <color name="stat_purple_borde">#F3E5F5</color>
+    <color name="chip_neutro_fondo">#F5F5F7</color>
+    <color name="chip_neutro_borde">#E0E0E0</color>
+    <color name="boton_borrar_fondo">#FFF5F5</color>
+    <color name="verde_claro_fijo">#D5F0DA</color>
+    <color name="texto_oscuro_fijo">#1F1F1F</color>
+
+    <!-- Botón Continuar con Google -->
+    <color name="google_btn_texto">#1F1F1F</color>
 </resources>

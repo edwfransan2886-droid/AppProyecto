@@ -1,6 +1,7 @@
 package com.example.appproyecto
 
 import android.content.Context
+import android.os.SystemClock
 import android.util.Log
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
@@ -12,6 +13,7 @@ import okhttp3.RequestBody.Companion.toRequestBody
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.IOException
+import java.io.InterruptedIOException
 import kotlin.random.Random
 
 object GeminiClient {
@@ -26,7 +28,7 @@ object GeminiClient {
         maxOutputTokens: Int,
         context: Context? = null
     ): String? = withContext(Dispatchers.IO) {
-        if (context != null && !NetworkUtils.isInternetAvailable(context)) {
+        if ((context != null && !NetworkUtils.isInternetAvailable(context)) || !AvisoConexion.hayRed()) {
             Log.w(TAG, "Sin conexión a internet")
             return@withContext null
         }
@@ -166,58 +168,38 @@ object GeminiClient {
         return Pair(code, bodyStr)
     }
 
+    @Volatile
+    private var multimodalThinkingLevel = true
+
     suspend fun ejecutarLlamadaMultimodal(
         base64Image: String,
         prompt: String,
-        apiKey: String
+        apiKey: String,
+        responseSchema: JSONObject? = null
     ): Pair<Int, String> = withContext(Dispatchers.IO) {
         val modelos = listOf(GeminiConfig.MODELO_PRINCIPAL, GeminiConfig.MODELO_RESPALDO)
 
-        for ((modeloIndex, modelName) in modelos.withIndex()) {
-            for (intento in 1..GeminiConfig.MAX_RETRIES) {
+        for (modelName in modelos) {
+            var intento = 1
+            while (intento <= GeminiConfig.SCANNER_MAX_RETRIES) {
                 try {
-                    val url = "${GeminiConfig.BASE_URL}/$modelName:generateContent"
-
-                    val inlineData = JSONObject().apply {
-                        put("mime_type", "image/jpeg")
-                        put("data", base64Image)
-                    }
-                    val partData = JSONObject().apply {
-                        put("inline_data", inlineData)
-                    }
-                    val partText = JSONObject().apply {
-                        put("text", prompt)
-                    }
-
-                    val partsArray = JSONArray().apply {
-                        put(partText)
-                        put(partData)
-                    }
-
-                    val contentObj = JSONObject().apply {
-                        put("parts", partsArray)
-                    }
-
-                    val rootBody = JSONObject().apply {
-                        put("contents", JSONArray().put(contentObj))
-                    }
-
-                    val mediaType = "application/json; charset=utf-8".toMediaType()
-                    val requestBody = rootBody.toString().toRequestBody(mediaType)
-
-                    val request = Request.Builder()
-                        .url(url)
-                        .header("x-goog-api-key", apiKey)
-                        .post(requestBody)
-                        .build()
-
-                    val response = OkHttpProvider.client.newCall(request).execute()
-                    val code = response.code
-                    val bodyStr = response.body?.string() ?: ""
+                    val usarThinking = multimodalThinkingLevel
+                    val (code, bodyStr) = hacerLlamadaMultimodal(
+                        modelName, base64Image, prompt, apiKey, responseSchema, usarThinking
+                    )
 
                     if (code in 200..299) {
                         extraerTextoYLogearTokens(bodyStr)
                         return@withContext Pair(code, bodyStr)
+                    }
+
+                    Log.e(TAG, "Escáner: HTTP $code con $modelName (intento $intento). Body: ${bodyStr.take(300)}")
+
+                    // Si el modelo no acepta thinkingLevel, se repite al instante sin ese ajuste
+                    if (code == 400 && usarThinking) {
+                        Log.w(TAG, "Escáner: el modelo no aceptó thinkingLevel; se reintenta sin él.")
+                        multimodalThinkingLevel = false
+                        continue
                     }
 
                     if (code == 404) break
@@ -227,26 +209,87 @@ object GeminiClient {
                     }
 
                     val esErrorReintentable = code in listOf(503, 429, 500, 504)
-                    if (esErrorReintentable && intento < GeminiConfig.MAX_RETRIES) {
-                        val baseDelay = GeminiConfig.BASE_DELAYS_MS.getOrElse(intento - 1) { 2000L }
-                        val jitter = Random.nextLong(0, 500)
-                        delay(baseDelay + jitter)
+                    if (esErrorReintentable && intento < GeminiConfig.SCANNER_MAX_RETRIES) {
+                        delay(GeminiConfig.SCANNER_DELAYS_MS.getOrElse(intento - 1) { 1000L } + Random.nextLong(0, 300))
+                        intento++
                         continue
                     }
+                    break // pasa rápido al modelo de respaldo
 
                 } catch (e: CancellationException) {
                     throw e
+                } catch (e: InterruptedIOException) {
+                    // Se agotó la espera: repetir desde cero solo duplicaría el tiempo
+                    Log.e(TAG, "Escáner: tiempo de espera agotado con $modelName: ${e.message}")
+                    return@withContext Pair(408, "")
                 } catch (e: Exception) {
-                    if (e is IOException && intento < GeminiConfig.MAX_RETRIES) {
-                        val baseDelay = GeminiConfig.BASE_DELAYS_MS.getOrElse(intento - 1) { 2000L }
-                        val jitter = Random.nextLong(0, 500)
-                        delay(baseDelay + jitter)
+                    Log.e(TAG, "Escáner: excepción con $modelName (intento $intento): ${e.message}")
+                    if (e is IOException && intento < GeminiConfig.SCANNER_MAX_RETRIES) {
+                        delay(GeminiConfig.SCANNER_DELAYS_MS.getOrElse(intento - 1) { 1000L } + Random.nextLong(0, 300))
+                        intento++
                         continue
                     }
+                    break
                 }
             }
         }
         Pair(500, "")
+    }
+
+    private fun hacerLlamadaMultimodal(
+        modelName: String,
+        base64Image: String,
+        prompt: String,
+        apiKey: String,
+        responseSchema: JSONObject?,
+        usarThinking: Boolean
+    ): Pair<Int, String> {
+        val url = "${GeminiConfig.BASE_URL}/$modelName:generateContent"
+
+        val inlineData = JSONObject().apply {
+            put("mime_type", "image/jpeg")
+            put("data", base64Image)
+        }
+        val partsArray = JSONArray().apply {
+            put(JSONObject().apply { put("text", prompt) })
+            put(JSONObject().apply { put("inline_data", inlineData) })
+        }
+        val contentObj = JSONObject().apply { put("parts", partsArray) }
+
+        val genConfig = JSONObject().apply {
+            put("temperature", GeminiConfig.SCANNER_TEMPERATURE)
+            put("maxOutputTokens", GeminiConfig.SCANNER_MAX_OUTPUT_TOKENS)
+            if (responseSchema != null) {
+                put("responseMimeType", "application/json")
+                put("responseSchema", responseSchema)
+            }
+            if (usarThinking) {
+                put("thinkingConfig", JSONObject().apply {
+                    put("thinkingLevel", GeminiConfig.SCANNER_THINKING_LEVEL)
+                })
+            }
+        }
+
+        val rootBody = JSONObject().apply {
+            put("contents", JSONArray().put(contentObj))
+            put("generationConfig", genConfig)
+        }
+
+        val mediaType = "application/json; charset=utf-8".toMediaType()
+        val request = Request.Builder()
+            .url(url)
+            .header("x-goog-api-key", apiKey)
+            .post(rootBody.toString().toRequestBody(mediaType))
+            .build()
+
+        val inicio = SystemClock.elapsedRealtime()
+        OkHttpProvider.scannerClient.newCall(request).execute().use { response ->
+            val body = response.body?.string() ?: ""
+            val segundos = (SystemClock.elapsedRealtime() - inicio) / 1000.0
+            Log.d(TAG, "Escáner: $modelName respondió HTTP ${response.code} en ${"%.1f".format(segundos)} s " +
+                    "(imagen ${base64Image.length / 1024} KB en base64, respuesta ${body.length / 1024} KB, thinking=$usarThinking)")
+            return Pair(response.code, body)
+        }
     }
 
     private fun extraerTextoYLogearTokens(resStr: String): String? {

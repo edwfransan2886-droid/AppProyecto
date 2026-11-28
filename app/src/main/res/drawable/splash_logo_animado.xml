@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Animación del splash (~1.35 s):
+     1) el círculo blanco aparece con rebote
+     2) el gorro aparece creciendo
+     3) el gorro da un pequeño salto -->
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:drawable="@drawable/splash_logo">
+
+    <!-- 1) Círculo blanco con rebote -->
+    <target android:name="circulo">
+        <aapt:attr name="android:animation">
+            <set>
+                <objectAnimator
+                    android:duration="500"
+                    android:interpolator="@android:interpolator/overshoot"
+                    android:propertyName="scaleX"
+                    android:valueFrom="0"
+                    android:valueTo="1"
+                    android:valueType="floatType" />
+                <objectAnimator
+                    android:duration="500"
+                    android:interpolator="@android:interpolator/overshoot"
+                    android:propertyName="scaleY"
+                    android:valueFrom="0"
+                    android:valueTo="1"
+                    android:valueType="floatType" />
+            </set>
+        </aapt:attr>
+    </target>
+
+    <!-- 2a) Gorro creciendo -->
+    <target android:name="gorro">
+        <aapt:attr name="android:animation">
+            <set>
+                <objectAnimator
+                    android:duration="550"
+                    android:interpolator="@android:interpolator/overshoot"
+                    android:propertyName="scaleX"
+                    android:startOffset="350"
+                    android:valueFrom="0.4"
+                    android:valueTo="1"
+                    android:valueType="floatType" />
+                <objectAnimator
+                    android:duration="550"
+                    android:interpolator="@android:interpolator/overshoot"
+                    android:propertyName="scaleY"
+                    android:startOffset="350"
+                    android:valueFrom="0.4"
+                    android:valueTo="1"
+                    android:valueType="floatType" />
+            </set>
+        </aapt:attr>
+    </target>
+
+    <!-- 2b) Gorro apareciendo (de transparente a visible) -->
+    <target android:name="gorro_trazo">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:duration="300"
+                android:propertyName="fillAlpha"
+                android:startOffset="350"
+                android:valueFrom="0"
+                android:valueTo="1"
+                android:valueType="floatType" />
+        </aapt:attr>
+    </target>
+
+    <!-- 3) Pequeño salto -->
+    <target android:name="gorro_salto">
+        <aapt:attr name="android:animation">
+            <set android:ordering="sequentially">
+                <set>
+                    <objectAnimator
+                        android:duration="175"
+                        android:interpolator="@android:interpolator/decelerate_quad"
+                        android:propertyName="scaleX"
+                        android:startOffset="1000"
+                        android:valueFrom="1"
+                        android:valueTo="1.12"
+                        android:valueType="floatType" />
+                    <objectAnimator
+                        android:duration="175"
+                        android:interpolator="@android:interpolator/decelerate_quad"
+                        android:propertyName="scaleY"
+                        android:startOffset="1000"
+                        android:valueFrom="1"
+                        android:valueTo="1.12"
+                        android:valueType="floatType" />
+                </set>
+                <set>
+                    <objectAnimator
+                        android:duration="175"
+                        android:interpolator="@android:interpolator/accelerate_decelerate"
+                        android:propertyName="scaleX"
+                        android:valueFrom="1.12"
+                        android:valueTo="1"
+                        android:valueType="floatType" />
+                    <objectAnimator
+                        android:duration="175"
+                        android:interpolator="@android:interpolator/accelerate_decelerate"
+                        android:propertyName="scaleY"
+                        android:valueFrom="1.12"
+                        android:valueTo="1"
+                        android:valueType="floatType" />
+                </set>
+            </set>
+        </aapt:attr>
+    </target>
+</animated-vector>

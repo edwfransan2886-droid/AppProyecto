@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Obturador del escáner: aro blanco por fuera y círculo verde por dentro, con efecto al tocar -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="#40FFFFFF">
+    <item>
+        <layer-list>
+            <item>
+                <shape android:shape="oval">
+                    <solid android:color="#00000000" />
+                    <stroke android:width="4dp" android:color="#FFFFFFFF" />
+                </shape>
+            </item>
+            <item
+                android:bottom="8dp"
+                android:left="8dp"
+                android:right="8dp"
+                android:top="8dp">
+                <shape android:shape="oval">
+                    <solid android:color="@color/primary_green" />
+                </shape>
+            </item>
+        </layer-list>
+    </item>
+</ripple>

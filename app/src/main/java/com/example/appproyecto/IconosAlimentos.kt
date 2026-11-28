@@ -127,6 +127,8 @@ object IconosAlimentos {
             // Ajo, Perejil, Papaya, Pera, Ciruela, Coco
             containsWord(norm, "diente de ajo") || containsWord(norm, "ajo") || containsWord(norm, "ajos") -> return R.drawable.ajo
             containsWord(norm, "perejil") -> return R.drawable.perejil
+            // Hierbas aromáticas (finas hierbas, albahaca, orégano...) usan la imagen del perejil
+            containsWord(norm, "hierba") || containsWord(norm, "hierbas") || containsWord(norm, "albahaca") || containsWord(norm, "oregano") || containsWord(norm, "romero") || containsWord(norm, "tomillo") || containsWord(norm, "hierbabuena") || containsWord(norm, "menta") -> return R.drawable.perejil
             containsWord(norm, "papaya") -> return R.drawable.papaya
             containsWord(norm, "pera") || containsWord(norm, "peras") -> return R.drawable.pera
             containsWord(norm, "ciruela") -> return R.drawable.ciruela

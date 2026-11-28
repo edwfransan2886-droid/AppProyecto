@@ -8,4 +8,48 @@
     <color name="action_icon_bg">#2C2C2C</color>
     <color name="category_badge_bg">#2C2C2C</color>
     <color name="green_text">#81C784</color>
+
+    <!-- Iconos del menú de Perfil (opción B) -->
+    <color name="menu_compras_fondo">#3D2A12</color>
+    <color name="menu_compras_icono">#FFB866</color>
+    <color name="menu_oscuro_fondo">#2E2645</color>
+    <color name="menu_oscuro_icono">#B7A6F2</color>
+    <color name="menu_notif_fondo">#3B3112</color>
+    <color name="menu_notif_icono">#F2CC55</color>
+    <color name="menu_cuenta_fondo">#16304A</color>
+    <color name="menu_cuenta_icono">#8CC2F5</color>
+    <color name="menu_acerca_fondo">#123B31</color>
+    <color name="menu_acerca_icono">#7FD9BE</color>
+
+    <!-- Botones editar / eliminar de la Nevera -->
+    <color name="boton_editar_fondo">#16304A</color>
+    <color name="boton_editar_icono">#8CC2F5</color>
+    <color name="boton_eliminar_fondo">#4A1C1C</color>
+    <color name="boton_eliminar_icono">#F28B8B</color>
+
+    <!-- Modo oscuro opción A -->
+    <color name="header_green">#1F5F31</color>
+    <color name="green_text_strong">#A5D6A7</color>
+    <color name="stat_green_bg">#1C3323</color>
+    <color name="stat_orange_bg">#3A2A14</color>
+    <color name="stat_purple_bg">#30203A</color>
+    <color name="stat_green_borde">#2C4A33</color>
+    <color name="stat_orange_borde">#5A4020</color>
+    <color name="stat_purple_borde">#4A3157</color>
+    <color name="stat_orange_text">#FFB866</color>
+    <color name="stat_purple_text">#CE93D8</color>
+    <color name="light_green">#1C3323</color>
+    <color name="ia_card_light_green">#1C3323</color>
+    <color name="warning_red_bg">#3A1C1C</color>
+    <color name="warning_red_stroke">#6B2C2C</color>
+    <color name="logout_red_bg">#3A1C1C</color>
+    <color name="logout_red">#FF8A80</color>
+    <color name="on_light_text">#E6E6E6</color>
+    <color name="on_light_secondary">#B0B0B0</color>
+    <color name="chip_neutro_fondo">#2C2C2C</color>
+    <color name="chip_neutro_borde">#3A3A3A</color>
+    <color name="boton_borrar_fondo">#3A1C1C</color>
+
+    <!-- Botón Continuar con Google -->
+    <color name="google_btn_texto">#E6E6E6</color>
 </resources>

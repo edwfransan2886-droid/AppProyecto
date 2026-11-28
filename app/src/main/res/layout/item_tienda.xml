@@ -70,7 +70,7 @@
                     android:layout_marginTop="4dp"
                     android:maxLines="2"
                     android:ellipsize="end"
-                    android:textColor="@color/dark_green"
+                    android:textColor="@color/green_text_strong"
                     android:textSize="12sp"
                     android:textStyle="italic"
                     android:visibility="gone" />

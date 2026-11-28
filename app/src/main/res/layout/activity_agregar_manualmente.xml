@@ -13,7 +13,7 @@
         android:id="@+id/header"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/primary_green"
+        android:background="@color/header_green"
         android:padding="20dp"
         app:layout_constraintTop_toTopOf="parent">
 
@@ -34,7 +34,7 @@
                 android:contentDescription="Volver"
                 android:padding="12dp"
                 android:scaleType="centerInside"
-                android:src="@android:drawable/ic_menu_revert"
+                android:src="@drawable/ic_atras"
                 app:tint="@color/white" />
 
             <TextView
@@ -1095,39 +1095,324 @@
                 android:textSize="14sp"
                 android:textStyle="bold" />
 
-            <!-- Icon Grid (GridLayout with 7 columns as in screenshot) -->
+            <!-- Icon Grid: 21 iconos distintos (3 filas de 7). Al tocar uno se escribe su nombre -->
             <GridLayout
+                android:id="@+id/grid_iconos_manual"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
                 android:columnCount="7">
 
-                <!-- 1. Cart (Selected with green border) -->
+                <!-- Fila 1 -->
                 <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="48dp"
-                    android:layout_columnWeight="1"
-                    android:layout_margin="4dp"
-                    android:background="@drawable/filter_chip_active"
-                    android:gravity="center"
-                    android:padding="8dp">
-
-                    <ImageView
-                        android:layout_width="26dp"
-                        android:layout_height="26dp"
-                        android:importantForAccessibility="no"
-                        android:src="@drawable/comida" />
-                </LinearLayout>
-
-                <!-- 2 -->
-                <LinearLayout
+                    android:id="@+id/icono_tomate"
                     android:layout_width="0dp"
                     android:layout_height="48dp"
                     android:layout_columnWeight="1"
                     android:layout_margin="4dp"
                     android:background="@drawable/ingredient_item_background"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:contentDescription="Tomate"
                     android:gravity="center"
-                    android:padding="8dp">
+                    android:padding="8dp"
+                    android:tag="Tomate">
+
+                    <ImageView
+                        android:layout_width="26dp"
+                        android:layout_height="26dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/tomate" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/icono_cebolla"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_columnWeight="1"
+                    android:layout_margin="4dp"
+                    android:background="@drawable/ingredient_item_background"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:contentDescription="Cebolla"
+                    android:gravity="center"
+                    android:padding="8dp"
+                    android:tag="Cebolla">
+
+                    <ImageView
+                        android:layout_width="26dp"
+                        android:layout_height="26dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/cebolla" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/icono_ajo"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_columnWeight="1"
+                    android:layout_margin="4dp"
+                    android:background="@drawable/ingredient_item_background"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:contentDescription="Ajo"
+                    android:gravity="center"
+                    android:padding="8dp"
+                    android:tag="Ajo">
+
+                    <ImageView
+                        android:layout_width="26dp"
+                        android:layout_height="26dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ajo" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/icono_zanahorias"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_columnWeight="1"
+                    android:layout_margin="4dp"
+                    android:background="@drawable/ingredient_item_background"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:contentDescription="Zanahoria"
+                    android:gravity="center"
+                    android:padding="8dp"
+                    android:tag="Zanahoria">
+
+                    <ImageView
+                        android:layout_width="26dp"
+                        android:layout_height="26dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/zanahorias" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/icono_papa"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_columnWeight="1"
+                    android:layout_margin="4dp"
+                    android:background="@drawable/ingredient_item_background"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:contentDescription="Papa"
+                    android:gravity="center"
+                    android:padding="8dp"
+                    android:tag="Papa">
+
+                    <ImageView
+                        android:layout_width="26dp"
+                        android:layout_height="26dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/papa" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/icono_yuca"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_columnWeight="1"
+                    android:layout_margin="4dp"
+                    android:background="@drawable/ingredient_item_background"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:contentDescription="Yuca"
+                    android:gravity="center"
+                    android:padding="8dp"
+                    android:tag="Yuca">
+
+                    <ImageView
+                        android:layout_width="26dp"
+                        android:layout_height="26dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/yuca" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/icono_platano"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_columnWeight="1"
+                    android:layout_margin="4dp"
+                    android:background="@drawable/ingredient_item_background"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:contentDescription="Plátano"
+                    android:gravity="center"
+                    android:padding="8dp"
+                    android:tag="Plátano">
+
+                    <ImageView
+                        android:layout_width="26dp"
+                        android:layout_height="26dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/platano" />
+                </LinearLayout>
+
+                <!-- Fila 2 -->
+                <LinearLayout
+                    android:id="@+id/icono_aguacate"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_columnWeight="1"
+                    android:layout_margin="4dp"
+                    android:background="@drawable/ingredient_item_background"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:contentDescription="Aguacate"
+                    android:gravity="center"
+                    android:padding="8dp"
+                    android:tag="Aguacate">
+
+                    <ImageView
+                        android:layout_width="26dp"
+                        android:layout_height="26dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/aguacate" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/icono_lechuga"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_columnWeight="1"
+                    android:layout_margin="4dp"
+                    android:background="@drawable/ingredient_item_background"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:contentDescription="Lechuga"
+                    android:gravity="center"
+                    android:padding="8dp"
+                    android:tag="Lechuga">
+
+                    <ImageView
+                        android:layout_width="26dp"
+                        android:layout_height="26dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/lechuga" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/icono_brocoli"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_columnWeight="1"
+                    android:layout_margin="4dp"
+                    android:background="@drawable/ingredient_item_background"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:contentDescription="Brócoli"
+                    android:gravity="center"
+                    android:padding="8dp"
+                    android:tag="Brócoli">
+
+                    <ImageView
+                        android:layout_width="26dp"
+                        android:layout_height="26dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/brocoli" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/icono_maiz"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_columnWeight="1"
+                    android:layout_margin="4dp"
+                    android:background="@drawable/ingredient_item_background"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:contentDescription="Maíz"
+                    android:gravity="center"
+                    android:padding="8dp"
+                    android:tag="Maíz">
+
+                    <ImageView
+                        android:layout_width="26dp"
+                        android:layout_height="26dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/maiz" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/icono_limon"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_columnWeight="1"
+                    android:layout_margin="4dp"
+                    android:background="@drawable/ingredient_item_background"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:contentDescription="Limón"
+                    android:gravity="center"
+                    android:padding="8dp"
+                    android:tag="Limón">
+
+                    <ImageView
+                        android:layout_width="26dp"
+                        android:layout_height="26dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/limon" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/icono_manzana"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_columnWeight="1"
+                    android:layout_margin="4dp"
+                    android:background="@drawable/ingredient_item_background"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:contentDescription="Manzana"
+                    android:gravity="center"
+                    android:padding="8dp"
+                    android:tag="Manzana">
+
+                    <ImageView
+                        android:layout_width="26dp"
+                        android:layout_height="26dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/manzana" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/icono_mango"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_columnWeight="1"
+                    android:layout_margin="4dp"
+                    android:background="@drawable/ingredient_item_background"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:contentDescription="Mango"
+                    android:gravity="center"
+                    android:padding="8dp"
+                    android:tag="Mango">
+
+                    <ImageView
+                        android:layout_width="26dp"
+                        android:layout_height="26dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/mango" />
+                </LinearLayout>
+
+                <!-- Fila 3 -->
+                <LinearLayout
+                    android:id="@+id/icono_leche"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_columnWeight="1"
+                    android:layout_margin="4dp"
+                    android:background="@drawable/ingredient_item_background"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:contentDescription="Leche"
+                    android:gravity="center"
+                    android:padding="8dp"
+                    android:tag="Leche">
 
                     <ImageView
                         android:layout_width="26dp"
@@ -1136,32 +1421,19 @@
                         android:src="@drawable/leche" />
                 </LinearLayout>
 
-                <!-- 3 -->
                 <LinearLayout
+                    android:id="@+id/icono_queso"
                     android:layout_width="0dp"
                     android:layout_height="48dp"
                     android:layout_columnWeight="1"
                     android:layout_margin="4dp"
                     android:background="@drawable/ingredient_item_background"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:contentDescription="Queso"
                     android:gravity="center"
-                    android:padding="8dp">
-
-                    <ImageView
-                        android:layout_width="26dp"
-                        android:layout_height="26dp"
-                        android:importantForAccessibility="no"
-                        android:src="@drawable/aceite_de_oliva" />
-                </LinearLayout>
-
-                <!-- 4 -->
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="48dp"
-                    android:layout_columnWeight="1"
-                    android:layout_margin="4dp"
-                    android:background="@drawable/ingredient_item_background"
-                    android:gravity="center"
-                    android:padding="8dp">
+                    android:padding="8dp"
+                    android:tag="Queso">
 
                     <ImageView
                         android:layout_width="26dp"
@@ -1170,49 +1442,19 @@
                         android:src="@drawable/queso" />
                 </LinearLayout>
 
-                <!-- 5 -->
                 <LinearLayout
+                    android:id="@+id/icono_pollo"
                     android:layout_width="0dp"
                     android:layout_height="48dp"
                     android:layout_columnWeight="1"
                     android:layout_margin="4dp"
                     android:background="@drawable/ingredient_item_background"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:contentDescription="Pollo"
                     android:gravity="center"
-                    android:padding="8dp">
-
-                    <ImageView
-                        android:layout_width="26dp"
-                        android:layout_height="26dp"
-                        android:importantForAccessibility="no"
-                        android:src="@drawable/perejil" />
-                </LinearLayout>
-
-                <!-- 6 -->
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="48dp"
-                    android:layout_columnWeight="1"
-                    android:layout_margin="4dp"
-                    android:background="@drawable/ingredient_item_background"
-                    android:gravity="center"
-                    android:padding="8dp">
-
-                    <ImageView
-                        android:layout_width="26dp"
-                        android:layout_height="26dp"
-                        android:importantForAccessibility="no"
-                        android:src="@drawable/huevo_duro" />
-                </LinearLayout>
-
-                <!-- 7 -->
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="48dp"
-                    android:layout_columnWeight="1"
-                    android:layout_margin="4dp"
-                    android:background="@drawable/ingredient_item_background"
-                    android:gravity="center"
-                    android:padding="8dp">
+                    android:padding="8dp"
+                    android:tag="Pollo">
 
                     <ImageView
                         android:layout_width="26dp"
@@ -1221,71 +1463,19 @@
                         android:src="@drawable/pollo" />
                 </LinearLayout>
 
-                <!-- Row 2 -->
-                <!-- 8 -->
                 <LinearLayout
+                    android:id="@+id/icono_carne"
                     android:layout_width="0dp"
                     android:layout_height="48dp"
                     android:layout_columnWeight="1"
                     android:layout_margin="4dp"
-                    android:layout_marginTop="8dp"
                     android:background="@drawable/ingredient_item_background"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:contentDescription="Carne"
                     android:gravity="center"
-                    android:padding="8dp">
-
-                    <ImageView
-                        android:layout_width="26dp"
-                        android:layout_height="26dp"
-                        android:importantForAccessibility="no"
-                        android:src="@drawable/comida" />
-                </LinearLayout>
-
-                <!-- 9 -->
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="48dp"
-                    android:layout_columnWeight="1"
-                    android:layout_margin="4dp"
-                    android:layout_marginTop="8dp"
-                    android:background="@drawable/ingredient_item_background"
-                    android:gravity="center"
-                    android:padding="8dp">
-
-                    <ImageView
-                        android:layout_width="26dp"
-                        android:layout_height="26dp"
-                        android:importantForAccessibility="no"
-                        android:src="@drawable/ajo" />
-                </LinearLayout>
-
-                <!-- 10 -->
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="48dp"
-                    android:layout_columnWeight="1"
-                    android:layout_margin="4dp"
-                    android:layout_marginTop="8dp"
-                    android:background="@drawable/ingredient_item_background"
-                    android:gravity="center"
-                    android:padding="8dp">
-
-                    <ImageView
-                        android:layout_width="26dp"
-                        android:layout_height="26dp"
-                        android:importantForAccessibility="no"
-                        android:src="@drawable/cebolla" />
-                </LinearLayout>
-
-                <!-- 11 -->
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="48dp"
-                    android:layout_columnWeight="1"
-                    android:layout_margin="4dp"
-                    android:layout_marginTop="8dp"
-                    android:background="@drawable/ingredient_item_background"
-                    android:gravity="center"
-                    android:padding="8dp">
+                    android:padding="8dp"
+                    android:tag="Carne">
 
                     <ImageView
                         android:layout_width="26dp"
@@ -1294,167 +1484,67 @@
                         android:src="@drawable/carne" />
                 </LinearLayout>
 
-                <!-- 12 -->
                 <LinearLayout
+                    android:id="@+id/icono_pescado"
                     android:layout_width="0dp"
                     android:layout_height="48dp"
                     android:layout_columnWeight="1"
                     android:layout_margin="4dp"
-                    android:layout_marginTop="8dp"
                     android:background="@drawable/ingredient_item_background"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:contentDescription="Pescado"
                     android:gravity="center"
-                    android:padding="8dp">
+                    android:padding="8dp"
+                    android:tag="Pescado">
 
                     <ImageView
                         android:layout_width="26dp"
                         android:layout_height="26dp"
                         android:importantForAccessibility="no"
-                        android:src="@drawable/pimiento_naranja" />
+                        android:src="@drawable/pescado" />
                 </LinearLayout>
 
-                <!-- 13 -->
                 <LinearLayout
+                    android:id="@+id/icono_arroz"
                     android:layout_width="0dp"
                     android:layout_height="48dp"
                     android:layout_columnWeight="1"
                     android:layout_margin="4dp"
-                    android:layout_marginTop="8dp"
                     android:background="@drawable/ingredient_item_background"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:contentDescription="Arroz"
                     android:gravity="center"
-                    android:padding="8dp">
+                    android:padding="8dp"
+                    android:tag="Arroz">
 
                     <ImageView
                         android:layout_width="26dp"
                         android:layout_height="26dp"
                         android:importantForAccessibility="no"
-                        android:src="@drawable/tomate" />
+                        android:src="@drawable/arroz" />
                 </LinearLayout>
 
-                <!-- 14 -->
                 <LinearLayout
+                    android:id="@+id/icono_frijoles"
                     android:layout_width="0dp"
                     android:layout_height="48dp"
                     android:layout_columnWeight="1"
                     android:layout_margin="4dp"
-                    android:layout_marginTop="8dp"
                     android:background="@drawable/ingredient_item_background"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:contentDescription="Frijoles"
                     android:gravity="center"
-                    android:padding="8dp">
+                    android:padding="8dp"
+                    android:tag="Frijoles">
 
                     <ImageView
                         android:layout_width="26dp"
                         android:layout_height="26dp"
                         android:importantForAccessibility="no"
-                        android:src="@drawable/perejil" />
-                </LinearLayout>
-
-                <!-- Row 3 -->
-                <!-- 15 -->
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="48dp"
-                    android:layout_columnWeight="1"
-                    android:layout_margin="4dp"
-                    android:layout_marginTop="8dp"
-                    android:background="@drawable/ingredient_item_background"
-                    android:gravity="center"
-                    android:padding="8dp">
-
-                    <ImageView
-                        android:layout_width="26dp"
-                        android:layout_height="26dp"
-                        android:importantForAccessibility="no"
-                        android:src="@drawable/cebolla" />
-                </LinearLayout>
-
-                <!-- 16 -->
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="48dp"
-                    android:layout_columnWeight="1"
-                    android:layout_margin="4dp"
-                    android:layout_marginTop="8dp"
-                    android:background="@drawable/ingredient_item_background"
-                    android:gravity="center"
-                    android:padding="8dp">
-
-                    <ImageView
-                        android:layout_width="26dp"
-                        android:layout_height="26dp"
-                        android:importantForAccessibility="no"
-                        android:src="@drawable/comida" />
-                </LinearLayout>
-
-                <!-- 17 -->
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="48dp"
-                    android:layout_columnWeight="1"
-                    android:layout_margin="4dp"
-                    android:layout_marginTop="8dp"
-                    android:background="@drawable/ingredient_item_background"
-                    android:gravity="center"
-                    android:padding="8dp">
-
-                    <ImageView
-                        android:layout_width="26dp"
-                        android:layout_height="26dp"
-                        android:importantForAccessibility="no"
-                        android:src="@drawable/ajo" />
-                </LinearLayout>
-
-                <!-- 18 -->
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="48dp"
-                    android:layout_columnWeight="1"
-                    android:layout_margin="4dp"
-                    android:layout_marginTop="8dp"
-                    android:background="@drawable/ingredient_item_background"
-                    android:gravity="center"
-                    android:padding="8dp">
-
-                    <ImageView
-                        android:layout_width="26dp"
-                        android:layout_height="26dp"
-                        android:importantForAccessibility="no"
-                        android:src="@drawable/aceite_de_oliva" />
-                </LinearLayout>
-
-                <!-- 19 -->
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="48dp"
-                    android:layout_columnWeight="1"
-                    android:layout_margin="4dp"
-                    android:layout_marginTop="8dp"
-                    android:background="@drawable/ingredient_item_background"
-                    android:gravity="center"
-                    android:padding="8dp">
-
-                    <ImageView
-                        android:layout_width="26dp"
-                        android:layout_height="26dp"
-                        android:importantForAccessibility="no"
-                        android:src="@drawable/tomate" />
-                </LinearLayout>
-
-                <!-- 20 -->
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="48dp"
-                    android:layout_columnWeight="1"
-                    android:layout_margin="4dp"
-                    android:layout_marginTop="8dp"
-                    android:background="@drawable/ingredient_item_background"
-                    android:gravity="center"
-                    android:padding="8dp">
-
-                    <ImageView
-                        android:layout_width="26dp"
-                        android:layout_height="26dp"
-                        android:importantForAccessibility="no"
-                        android:src="@drawable/tomate" />
+                        android:src="@drawable/frijoles" />
                 </LinearLayout>
 
             </GridLayout>
@@ -1502,7 +1592,7 @@
                     android:layout_marginStart="12dp"
                     android:layout_weight="1"
                     android:text="Puedes agregar cualquier producto: marcas, preparados, especias o alimentos específicos de tu país."
-                    android:textColor="@color/dark_green"
+                    android:textColor="@color/green_text_strong"
                     android:textSize="13sp" />
             </LinearLayout>
 

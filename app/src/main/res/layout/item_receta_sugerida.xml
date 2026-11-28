@@ -103,7 +103,7 @@
                 android:paddingVertical="4dp"
                 android:maxLines="1"
                 android:text="Fácil"
-                android:textColor="@color/dark_green"
+                android:textColor="@color/green_text_strong"
                 android:textSize="12sp"
                 android:textStyle="bold"
                 app:layout_constraintEnd_toStartOf="@id/btn_more_options"

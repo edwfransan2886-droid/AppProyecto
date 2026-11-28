@@ -21,6 +21,7 @@ import java.util.concurrent.TimeUnit
 object OverpassRepository {
 
     private val SERVERS = listOf(
+        "https://overpass.kumi.systems/api/interpreter",
         "https://overpass.private.coffee/api/interpreter",
         "https://overpass-api.de/api/interpreter",
         "https://maps.mail.ru/osm/tools/overpass/api/interpreter"
@@ -34,8 +35,8 @@ object OverpassRepository {
     private val overpassClient: OkHttpClient by lazy {
         OkHttpClient.Builder()
             .connectTimeout(5, TimeUnit.SECONDS)
-            .readTimeout(15, TimeUnit.SECONDS)
-            .callTimeout(15, TimeUnit.SECONDS)
+            .readTimeout(10, TimeUnit.SECONDS)
+            .callTimeout(10, TimeUnit.SECONDS)
             .build()
     }
 
@@ -202,7 +203,7 @@ object OverpassRepository {
         val n = String.format(Locale.US, "%.4f", lat + deltaLat)
         val e = String.format(Locale.US, "%.4f", lon + deltaLon)
 
-        return "[out:json][timeout:15];\n" +
+        return "[out:json][timeout:10];\n" +
                 "(\n" +
                 "  node[\"shop\"~\"^(supermarket|convenience|greengrocer|butcher|grocery|bakery|deli|seafood|dairy|frozen_food|general|mall|department_store)$\"][!\"leisure\"][!\"sport\"]($s,$w,$n,$e);\n" +
                 "  way[\"shop\"~\"^(supermarket|convenience|greengrocer|butcher|grocery|bakery|deli|seafood|dairy|frozen_food|general|mall|department_store)$\"][!\"leisure\"][!\"sport\"]($s,$w,$n,$e);\n" +
@@ -232,7 +233,11 @@ object OverpassRepository {
                             if (bodyStr != null && bodyStr.contains("\"elements\"")) {
                                 val root = JSONObject(bodyStr)
                                 val elements = root.optJSONArray("elements")
-                                if (elements != null && elements.length() > 0) {
+                                // Si el servidor reporta error interno ("remark"), no se toma como respuesta válida
+                                val remark = root.optString("remark", "").lowercase(Locale.ROOT)
+                                val serverError = remark.contains("error") || remark.contains("timed out")
+                                // Una respuesta válida SIN tiendas también cuenta (zona sin tiendas registradas)
+                                if (elements != null && !serverError) {
                                     channel.trySend(Pair(url, bodyStr))
                                 }
                             }
@@ -244,7 +249,7 @@ object OverpassRepository {
             }
         }
 
-        val winner = withTimeoutOrNull(16000L) {
+        val winner = withTimeoutOrNull(10000L) {
             channel.receive()
         }
 

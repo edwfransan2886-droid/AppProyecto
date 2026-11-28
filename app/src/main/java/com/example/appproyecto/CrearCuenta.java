@@ -1,16 +1,10 @@
 package com.example.appproyecto;
 
 import android.content.Intent;
-import android.graphics.Color;
-import android.graphics.Typeface;
 import android.os.Bundle;
 import android.text.Editable;
-import android.text.SpannableString;
-import android.text.Spanned;
 import android.text.TextUtils;
 import android.text.TextWatcher;
-import android.text.style.ForegroundColorSpan;
-import android.text.style.StyleSpan;
 import android.util.Log;
 import android.util.Patterns;
 import android.view.View;
@@ -20,13 +14,19 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+import com.google.android.material.snackbar.Snackbar;
 import com.google.android.material.textfield.TextInputLayout;
+import com.google.firebase.FirebaseNetworkException;
 import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseAuthInvalidCredentialsException;
+import com.google.firebase.auth.FirebaseAuthUserCollisionException;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
@@ -66,6 +66,33 @@ public class CrearCuenta extends AppCompatActivity {
         setupErrorClearing(etEmail, tilEmail);
         setupErrorClearing(etPassword, tilPassword);
         setupErrorClearing(etConfirmPassword, tilConfirmPassword);
+
+        // Continuar con Google
+        View btnGoogle = findViewById(R.id.btn_google);
+        if (btnGoogle != null) btnGoogle.setOnClickListener(v -> {
+            btnGoogle.setEnabled(false);
+            GoogleAuthHelper.iniciar(this, new GoogleAuthHelper.Callback() {
+                @Override
+                public void onExito(@NonNull FirebaseUser user) {
+                    btnGoogle.setEnabled(true);
+                    Intent intent = new Intent(CrearCuenta.this, Inicio.class);
+                    intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                    startActivity(intent);
+                    finish();
+                }
+
+                @Override
+                public void onError(@NonNull String mensaje) {
+                    btnGoogle.setEnabled(true);
+                    Snackbar.make(findViewById(R.id.main), mensaje, Snackbar.LENGTH_LONG).show();
+                }
+
+                @Override
+                public void onCancelado() {
+                    btnGoogle.setEnabled(true);
+                }
+            });
+        });
 
         // Register action
         if (btnRegisterSubmit != null) {
@@ -112,6 +139,12 @@ public class CrearCuenta extends AppCompatActivity {
                     return;
                 }
 
+                // Sin internet no se puede crear la cuenta: aviso claro en vez de un error técnico
+                if (!AvisoConexion.hayInternetVerificado()) {
+                    AvisoConexion.mostrarSinConexion(CrearCuenta.this);
+                    return;
+                }
+
                 v.setEnabled(false);
 
                 Log.d("DEBUG_REGISTRO", "Intentando crear usuario: " + email);
@@ -131,10 +164,12 @@ public class CrearCuenta extends AppCompatActivity {
                                     .addOnCompleteListener(dbTask -> {
                                         Log.d("DEBUG_REGISTUP", "Database completó. Exitoso: " + dbTask.isSuccessful() + (dbTask.getException() != null ? " Error: " + dbTask.getException().getMessage() : ""));
                                         if (dbTask.isSuccessful()) {
-                                            Toast.makeText(CrearCuenta.this, "Cuenta creada correctamente. Inicia sesión.", Toast.LENGTH_SHORT).show();
-                                            Intent intent = new Intent(CrearCuenta.this, InicioSesion.class);
-                                            startActivity(intent);
-                                            finish();
+                                            // Se envía el enlace de verificación: solo los correos reales pueden activar la cuenta
+                                            mAuth.setLanguageCode("es");
+                                            firebaseUser.sendEmailVerification().addOnCompleteListener(vTask -> {
+                                                mAuth.signOut();
+                                                mostrarDialogoCuentaCreada(email);
+                                            });
                                         } else {
                                             v.setEnabled(true);
                                             String errorMsg = dbTask.getException() != null ? dbTask.getException().getMessage() : "Error al guardar datos";
@@ -142,6 +177,15 @@ public class CrearCuenta extends AppCompatActivity {
                                         }
                                     });
                             }
+                        } else if (task.getException() instanceof FirebaseNetworkException) {
+                            v.setEnabled(true);
+                            AvisoConexion.mostrarSinConexion(CrearCuenta.this);
+                        } else if (task.getException() instanceof FirebaseAuthUserCollisionException) {
+                            v.setEnabled(true);
+                            if (tilEmail != null) tilEmail.setError(getString(R.string.correo_ya_registrado));
+                        } else if (task.getException() instanceof FirebaseAuthInvalidCredentialsException) {
+                            v.setEnabled(true);
+                            if (tilEmail != null) tilEmail.setError(getString(R.string.correo_invalido_firebase));
                         } else {
                             v.setEnabled(true);
                             String errorMsg = task.getException() != null ? task.getException().getMessage() : "Error en la autenticación";
@@ -151,7 +195,6 @@ public class CrearCuenta extends AppCompatActivity {
             });
         }
 
-        configurarTerminosEstilizados();
     }
 
     private void setupErrorClearing(EditText editText, TextInputLayout inputLayout) {
@@ -169,31 +212,17 @@ public class CrearCuenta extends AppCompatActivity {
             public void afterTextChanged(Editable s) {}
         });
     }
-
-    private void configurarTerminosEstilizados() {
-        TextView tvTerms = findViewById(R.id.tv_terms);
-        if (tvTerms == null) return;
-        String termsText = getString(R.string.terms_full_text);
-        SpannableString ssTerms = new SpannableString(termsText);
-
-        int greenColor = Color.parseColor("#2A8241");
-
-        String termsLink = "Términos de servicio";
-        int startTerms = termsText.indexOf(termsLink);
-        if (startTerms != -1) {
-            int endTerms = startTerms + termsLink.length();
-            ssTerms.setSpan(new ForegroundColorSpan(greenColor), startTerms, endTerms, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-            ssTerms.setSpan(new StyleSpan(Typeface.BOLD), startTerms, endTerms, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-        }
-
-        String privacyLink = "Política de privacidad";
-        int startPrivacy = termsText.indexOf(privacyLink);
-        if (startPrivacy != -1) {
-            int endPrivacy = startPrivacy + privacyLink.length();
-            ssTerms.setSpan(new ForegroundColorSpan(greenColor), startPrivacy, endPrivacy, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-            ssTerms.setSpan(new StyleSpan(Typeface.BOLD), startPrivacy, endPrivacy, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-        }
-
-        tvTerms.setText(ssTerms);
+    /** Cuenta creada: hay que abrir el enlace del correo antes de poder entrar. */
+    private void mostrarDialogoCuentaCreada(String email) {
+        new MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.verifica_titulo)
+                .setMessage(getString(R.string.verifica_cuenta_creada, VerificacionCorreo.ocultarCorreo(email)))
+                .setCancelable(false)
+                .setPositiveButton(R.string.entendido, (d, w) -> {
+                    Intent intent = new Intent(CrearCuenta.this, InicioSesion.class);
+                    startActivity(intent);
+                    finish();
+                })
+                .show();
     }
 }

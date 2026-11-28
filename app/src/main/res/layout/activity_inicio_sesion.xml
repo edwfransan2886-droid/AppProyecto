@@ -33,7 +33,7 @@
                 android:layout_width="48dp"
                 android:layout_height="48dp"
                 android:background="@drawable/back_button_background"
-                android:src="@android:drawable/ic_menu_revert"
+                android:src="@drawable/ic_atras"
                 android:contentDescription="@string/content_desc_back"
                 app:tint="@color/text_primary" />
 
@@ -48,15 +48,13 @@
                 <FrameLayout
                     android:layout_width="60dp"
                     android:layout_height="60dp"
-                    android:background="@drawable/logo_app_background">
+                    >
 
                     <ImageView
-                        android:layout_width="36dp"
-                        android:layout_height="36dp"
-                        android:layout_gravity="center"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
                         android:contentDescription="@string/title_app"
-                        android:src="@drawable/cocinero"
-                        app:tint="@color/black" />
+                        android:src="@drawable/ic_logo_app" />
                 </FrameLayout>
 
                 <LinearLayout
@@ -154,11 +152,40 @@
                     android:paddingEnd="16dp" />
             </com.google.android.material.textfield.TextInputLayout>
 
-            <!-- Remember Me & Forgot Password -->
-            <RelativeLayout
+            <!-- Recordarme y ¿Olvidaste tu contraseña? -->
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"/>
+                android:layout_marginTop="12dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <com.google.android.material.checkbox.MaterialCheckBox
+                    android:id="@+id/cb_recordarme"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="-6dp"
+                    android:text="@string/recordarme"
+                    android:textColor="@color/text_grey"
+                    android:textSize="14sp"
+                    app:buttonTint="@color/primary_green" />
+
+                <View
+                    android:layout_width="0dp"
+                    android:layout_height="1dp"
+                    android:layout_weight="1" />
+
+                <TextView
+                    android:id="@+id/tv_olvide_contrasena"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="?attr/selectableItemBackground"
+                    android:padding="6dp"
+                    android:text="@string/olvidaste_contrasena"
+                    android:textColor="@color/green_text"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
 
             <!-- Login Button -->
             <com.google.android.material.button.MaterialButton
@@ -166,13 +193,66 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:minHeight="60dp"
-                android:layout_marginTop="32dp"
+                android:layout_marginTop="16dp"
                 android:text="@string/btn_login"
                 android:textAllCaps="false"
                 android:textSize="18sp"
                 android:textStyle="bold"
                 app:backgroundTint="@color/button_green"
                 app:cornerRadius="16dp" />
+
+            <!-- Separador "o continúa con" -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <View
+                    android:layout_width="0dp"
+                    android:layout_height="1dp"
+                    android:layout_weight="1"
+                    android:background="@color/border_grey" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="12dp"
+                    android:text="@string/o_continua_con"
+                    android:textColor="@color/text_grey"
+                    android:textSize="13sp" />
+
+                <View
+                    android:layout_width="0dp"
+                    android:layout_height="1dp"
+                    android:layout_weight="1"
+                    android:background="@color/border_grey" />
+            </LinearLayout>
+
+            <!-- Continuar con Google (logo oficial incluido en la librería de Google) -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_google"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:minHeight="56dp"
+                android:text="@string/continuar_con_google"
+                android:textAllCaps="false"
+                android:textColor="@color/google_btn_texto"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                app:backgroundTint="@color/surface_card"
+                app:cornerRadius="16dp"
+                app:icon="@drawable/googleg_standard_color_18"
+                app:iconGravity="textStart"
+                app:iconPadding="12dp"
+                app:iconSize="20dp"
+                app:iconTint="@null"
+                app:rippleColor="#1F000000"
+                app:strokeColor="@color/border_grey"
+                app:strokeWidth="1dp" />
 
             <!-- Footer -->
             <LinearLayout

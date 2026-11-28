@@ -13,6 +13,14 @@
         <!-- Customize your theme here. -->
     </style>
 
+    <!-- Splash screen: fondo verde + logo animado; al terminar pasa al tema normal de la app -->
+    <style name="Theme.AppProyecto.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/primary_green</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/splash_logo_animado</item>
+        <item name="windowSplashScreenAnimationDuration">1400</item>
+        <item name="postSplashScreenTheme">@style/Theme.AppProyecto</item>
+    </style>
+
     <style name="CircleImage">
         <item name="cornerSize">50%</item>
     </style>

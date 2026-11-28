@@ -26,17 +26,16 @@
             android:id="@+id/profile_header"
             android:layout_width="match_parent"
             android:layout_height="220dp"
-            android:background="@color/primary_green">
+            android:background="@color/header_green">
 
             <com.google.android.material.imageview.ShapeableImageView
                 android:id="@+id/iv_profile_pic"
                 android:layout_width="80dp"
                 android:layout_height="80dp"
                 android:layout_marginTop="40dp"
-                android:background="@drawable/badge_background"
                 android:contentDescription="@null"
-                android:padding="4dp"
-                android:src="@drawable/cocinero"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_logo_app"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent"
@@ -98,8 +97,8 @@
                         android:layout_width="24dp"
                         android:layout_height="24dp"
                         android:contentDescription="@null"
-                        android:src="@android:drawable/ic_menu_search"
-                        app:tint="@color/dark_green" />
+                        android:src="@drawable/ic_stat_recetas"
+                        app:tint="@color/green_text_strong" />
 
                     <TextView
                         android:id="@+id/tv_profile_recipes_count"
@@ -107,7 +106,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="8dp"
                         android:text="0"
-                        android:textColor="@color/dark_green"
+                        android:textColor="@color/green_text_strong"
                         android:textSize="20sp"
                         android:textStyle="bold" />
 
@@ -115,7 +114,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/profile_recetas"
-                        android:textColor="@color/dark_green"
+                        android:textColor="@color/green_text_strong"
                         android:textSize="12sp" />
                 </LinearLayout>
 
@@ -137,7 +136,7 @@
                         android:layout_width="24dp"
                         android:layout_height="24dp"
                         android:contentDescription="@null"
-                        android:src="@android:drawable/ic_menu_my_calendar"
+                        android:src="@drawable/ic_stat_planes"
                         app:tint="@color/stat_orange_text" />
 
                     <TextView
@@ -176,7 +175,7 @@
                         android:layout_width="24dp"
                         android:layout_height="24dp"
                         android:contentDescription="@null"
-                        android:src="@android:drawable/ic_menu_sort_by_size"
+                        android:src="@drawable/ic_stat_ingredientes"
                         app:tint="@color/stat_purple_text" />
 
                     <TextView
@@ -329,14 +328,15 @@
                         android:id="@+id/icon_circle_shopping"
                         android:layout_width="40dp"
                         android:layout_height="40dp"
-                        android:background="@drawable/circle_green_solid"
+                        android:background="@drawable/fondo_icono_menu"
+                        android:backgroundTint="@color/menu_compras_fondo"
                         android:contentDescription="@null"
-                        android:padding="8dp"
-                        android:src="@android:drawable/ic_menu_search"
+                        android:padding="9dp"
+                        android:src="@drawable/ic_perfil_carrito"
                         app:layout_constraintBottom_toBottomOf="parent"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toTopOf="parent"
-                        app:tint="@color/dark_green" />
+                        app:tint="@color/menu_compras_icono" />
 
                     <TextView
                         android:layout_width="0dp"
@@ -353,10 +353,10 @@
 
                     <ImageView
                         android:id="@+id/arrow_shopping"
-                        android:layout_width="16dp"
-                        android:layout_height="16dp"
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
                         android:contentDescription="@null"
-                        android:src="@android:drawable/ic_media_play"
+                        android:src="@drawable/ic_chevron_derecha"
                         app:layout_constraintBottom_toBottomOf="parent"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintTop_toTopOf="parent"
@@ -402,14 +402,15 @@
                             android:id="@+id/icon_modo_oscuro"
                             android:layout_width="40dp"
                             android:layout_height="40dp"
-                            android:background="@drawable/circle_green_solid"
+                            android:background="@drawable/fondo_icono_menu"
+                            android:backgroundTint="@color/menu_oscuro_fondo"
                             android:contentDescription="@null"
-                            android:padding="8dp"
-                            android:src="@drawable/ic_modo_oscuro"
+                            android:padding="9dp"
+                            android:src="@drawable/ic_perfil_luna"
                             app:layout_constraintBottom_toBottomOf="parent"
                             app:layout_constraintStart_toStartOf="parent"
                             app:layout_constraintTop_toTopOf="parent"
-                            app:tint="@color/dark_green" />
+                            app:tint="@color/menu_oscuro_icono" />
 
                         <TextView
                             android:layout_width="0dp"
@@ -456,14 +457,15 @@
                             android:id="@+id/icon_conf_notif"
                             android:layout_width="40dp"
                             android:layout_height="40dp"
-                            android:background="@drawable/circle_green_solid"
+                            android:background="@drawable/fondo_icono_menu"
+                            android:backgroundTint="@color/menu_notif_fondo"
                             android:contentDescription="@null"
-                            android:padding="8dp"
-                            android:src="@android:drawable/ic_lock_idle_alarm"
+                            android:padding="9dp"
+                            android:src="@drawable/ic_perfil_campana"
                             app:layout_constraintBottom_toBottomOf="parent"
                             app:layout_constraintStart_toStartOf="parent"
                             app:layout_constraintTop_toTopOf="parent"
-                            app:tint="@color/dark_green" />
+                            app:tint="@color/menu_notif_icono" />
 
                         <TextView
                             android:layout_width="0dp"
@@ -480,10 +482,10 @@
 
                         <ImageView
                             android:id="@+id/arrow_conf_notif"
-                            android:layout_width="16dp"
-                            android:layout_height="16dp"
+                            android:layout_width="22dp"
+                            android:layout_height="22dp"
                             android:contentDescription="@null"
-                            android:src="@android:drawable/ic_media_play"
+                            android:src="@drawable/ic_chevron_derecha"
                             app:layout_constraintBottom_toBottomOf="parent"
                             app:layout_constraintEnd_toEndOf="parent"
                             app:layout_constraintTop_toTopOf="parent"
@@ -512,14 +514,15 @@
                             android:id="@+id/icon_conf_account"
                             android:layout_width="40dp"
                             android:layout_height="40dp"
-                            android:background="@drawable/circle_green_solid"
+                            android:background="@drawable/fondo_icono_menu"
+                            android:backgroundTint="@color/menu_cuenta_fondo"
                             android:contentDescription="@null"
-                            android:padding="8dp"
-                            android:src="@android:drawable/ic_lock_lock"
+                            android:padding="9dp"
+                            android:src="@drawable/ic_perfil_escudo"
                             app:layout_constraintBottom_toBottomOf="parent"
                             app:layout_constraintStart_toStartOf="parent"
                             app:layout_constraintTop_toTopOf="parent"
-                            app:tint="@color/dark_green" />
+                            app:tint="@color/menu_cuenta_icono" />
 
                         <TextView
                             android:layout_width="0dp"
@@ -536,10 +539,10 @@
 
                         <ImageView
                             android:id="@+id/arrow_conf_account"
-                            android:layout_width="16dp"
-                            android:layout_height="16dp"
+                            android:layout_width="22dp"
+                            android:layout_height="22dp"
                             android:contentDescription="@null"
-                            android:src="@android:drawable/ic_media_play"
+                            android:src="@drawable/ic_chevron_derecha"
                             app:layout_constraintBottom_toBottomOf="parent"
                             app:layout_constraintEnd_toEndOf="parent"
                             app:layout_constraintTop_toTopOf="parent"
@@ -568,14 +571,15 @@
                             android:id="@+id/icon_conf_about"
                             android:layout_width="40dp"
                             android:layout_height="40dp"
-                            android:background="@drawable/circle_green_solid"
+                            android:background="@drawable/fondo_icono_menu"
+                            android:backgroundTint="@color/menu_acerca_fondo"
                             android:contentDescription="@null"
-                            android:padding="8dp"
-                            android:src="@android:drawable/ic_menu_info_details"
+                            android:padding="9dp"
+                            android:src="@drawable/ic_perfil_info"
                             app:layout_constraintBottom_toBottomOf="parent"
                             app:layout_constraintStart_toStartOf="parent"
                             app:layout_constraintTop_toTopOf="parent"
-                            app:tint="@color/dark_green" />
+                            app:tint="@color/menu_acerca_icono" />
 
                         <TextView
                             android:layout_width="0dp"
@@ -592,10 +596,10 @@
 
                         <ImageView
                             android:id="@+id/arrow_conf_about"
-                            android:layout_width="16dp"
-                            android:layout_height="16dp"
+                            android:layout_width="22dp"
+                            android:layout_height="22dp"
                             android:contentDescription="@null"
-                            android:src="@android:drawable/ic_media_play"
+                            android:src="@drawable/ic_chevron_derecha"
                             app:layout_constraintBottom_toBottomOf="parent"
                             app:layout_constraintEnd_toEndOf="parent"
                             app:layout_constraintTop_toTopOf="parent"

@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">AppProyecto</string>
+    <string name="app_name">¿Qué Cocino?</string>
     <string name="title_app">¿Qué Cocino?</string>
     <string name="heading_main">Cocina con lo que tienes</string>
     <string name="description_main">Escanea tu nevera con IA y encuentra recetas deliciosas al instante.</string>
@@ -31,7 +31,6 @@
     <string name="hint_confirm_password">Repite tu contraseña</string>
     <string name="footer_has_account_text">¿Ya tienes cuenta? Iniciar sesión</string>
     <string name="footer_has_account">¿Ya tienes cuenta?</string>
-    <string name="terms_full_text">Al registrarte aceptas los Términos de servicio y la Política de privacidad.</string>
 
     <!-- Home Screen -->
     <string name="greeting_hola">Hola, %1$s 👋</string>
@@ -248,4 +247,55 @@
     <string name="hint_buscar_ingrediente">Buscar ingrediente...</string>
     <string name="hint_nombre_producto">Nombre del producto</string>
     <string name="hint_cantidad">Cantidad</string>
+    <!-- Cómo llegar (ruta dentro de la app) -->
+    <string name="ruta_a_pie">A pie</string>
+    <string name="ruta_bici">Bici</string>
+    <string name="ruta_moto">Moto</string>
+    <string name="ruta_carro">Carro</string>
+    <string name="ruta_calculando">Calculando…</string>
+    <string name="ruta_detalle">%1$s · llegas a las %2$s</string>
+    <string name="ruta_sin_ruta">Sin ruta</string>
+    <string name="ruta_error">No se pudo calcular la ruta. Revisa tu conexión.</string>
+    <string name="ruta_sin_ubicacion">Activa tu ubicación para ver cómo llegar</string>
+    <string name="ruta_cerrar">Cerrar ruta</string>
+    <string name="ruta_puedes_encontrar">%1$s · Puedes encontrar %2$s</string>
+    <string name="ruta_creditos">© OpenStreetMap contributors · HOT · rutas OSRM</string>
+    <!-- Aviso sin conexión -->
+    <string name="sin_conexion_titulo">¡Ups! Sin conexión</string>
+    <string name="sin_conexion_detalle">Revisa tu wifi o tus datos móviles. Mientras tanto puedes ver tu nevera, tu plan y tus recetas guardadas.</string>
+    <string name="sin_conexion_detalle_login">Necesitas internet para iniciar sesión o crear tu cuenta. Revisa tu wifi o tus datos móviles.</string>
+    <string name="sin_conexion_cerrar">Cerrar</string>
+    <string name="sin_conexion_sigue">Sigue sin conexión. Revisa tu wifi o tus datos móviles e intenta de nuevo.</string>
+    <string name="sin_conexion_reintentar">Reintentar</string>
+    <string name="sin_conexion_seguir">Seguir sin conexión</string>
+    <string name="conexion_restablecida">Conexión restablecida</string>
+    <string name="sin_conexion_recetas_nuevas">Necesitas internet para generar recetas nuevas. Te mostramos las que ya tienes guardadas.</string>
+    <string name="sin_conexion_pasos">Conéctate a internet para ver los pasos de esta receta.</string>
+    <string name="error_pasos_receta">No se pudieron generar los pasos de la receta.</string>
+    <!-- Nombre que aparece en la pantalla de carga -->
+    <string name="nombre_app_splash">¿Qué Cocino?</string>
+
+    <!-- Google, recordarme y verificación de correo -->
+    <string name="continuar_con_google">Continuar con Google</string>
+    <string name="o_continua_con">o continúa con</string>
+    <string name="recordarme">Recordarme</string>
+    <string name="olvidaste_contrasena">¿Olvidaste tu contraseña?</string>
+    <string name="google_no_configurado">Google aún no está activado en Firebase. Sigue los pasos de configuración e intenta de nuevo.</string>
+    <string name="google_error">No se pudo iniciar sesión con Google. Intenta de nuevo.</string>
+    <string name="google_sin_cuentas">No hay cuentas de Google en este teléfono. Agrega una desde Ajustes.</string>
+    <string name="recuperar_titulo">Recuperar contraseña</string>
+    <string name="recuperar_mensaje">Escribe tu correo y te enviaremos un enlace para crear una nueva contraseña.</string>
+    <string name="recuperar_enviado">Si el correo está registrado, te llegará un enlace. Revisa también spam.</string>
+    <string name="enviar_enlace">Enviar enlace</string>
+    <string name="cambiar_contrasena_mensaje">Por seguridad te enviaremos un enlace a %1$s para crear tu nueva contraseña.</string>
+    <string name="enlace_enviado">Enlace enviado. Revisa tu correo.</string>
+    <string name="enlace_error">No se pudo enviar el enlace. Intenta de nuevo.</string>
+    <string name="verifica_titulo">Verifica tu correo</string>
+    <string name="verifica_cuenta_creada">Te enviamos un enlace a %1$s. Ábrelo para activar tu cuenta y luego inicia sesión.</string>
+    <string name="verifica_pendiente">Aún no has confirmado %1$s. Abre el enlace que te enviamos para activar tu cuenta.</string>
+    <string name="reenviar_correo">Reenviar correo</string>
+    <string name="correo_reenviado">Te enviamos un nuevo enlace de verificación.</string>
+    <string name="entendido">Entendido</string>
+    <string name="correo_ya_registrado">Este correo ya tiene una cuenta. Inicia sesión.</string>
+    <string name="correo_invalido_firebase">Ese correo no es válido. Revísalo.</string>
 </resources>

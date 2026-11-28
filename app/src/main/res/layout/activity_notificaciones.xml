@@ -13,7 +13,7 @@
         android:id="@+id/header_notificaciones"
         android:layout_width="match_parent"
         android:layout_height="90dp"
-        android:background="@color/primary_green"
+        android:background="@color/header_green"
         android:paddingTop="12dp"
         app:layout_constraintTop_toTopOf="parent">
 
@@ -24,7 +24,7 @@
             android:layout_marginStart="8dp"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/content_desc_back"
-            android:src="@android:drawable/ic_menu_revert"
+            android:src="@drawable/ic_atras"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"

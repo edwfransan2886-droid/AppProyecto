@@ -72,21 +72,28 @@ class EscanerIaViewModel : ViewModel() {
 
             _uiState.value = ScannerUiState.Loading("Analizando alimentos...")
 
-            val resultCompleted = withTimeoutOrNull(GeminiConfig.TOTAL_TIMEOUT_MS) {
+            val resultCompleted = withTimeoutOrNull(GeminiConfig.SCANNER_TOTAL_TIMEOUT_MS) {
                 ejecutarFlujoAnalisis(base64Image, apiKey)
             }
 
             if (resultCompleted == null) {
-                Log.e("EscanerIA_Debug", "Tiempo límite de 2 minutos alcanzado en el proceso de análisis.")
+                Log.e("EscanerIA_Debug", "Tiempo límite alcanzado en el proceso de análisis.")
                 _uiState.value = ScannerUiState.Error(GeminiResult.ErrorTimeout())
             }
         }
     }
 
     private suspend fun ejecutarFlujoAnalisis(base64Image: String, apiKey: String) {
-        val prompt = "Identifica todos los alimentos, frutas y verduras visibles en esta imagen. Devuelve UN objeto por CADA unidad o pieza visible (por ejemplo, si hay 3 ciruelas, devuelve 3 objetos con exactamente el mismo nombre en singular \"Ciruela\"). El nombre debe estar en español, en singular y genérico. Incluye un campo \"categoria\" asignando UNA de estas opciones exactas: Frutas, Verduras, Lácteos, Carnes, Granos y cereales, Bebidas, Condimentos y salsas, Otros. Responde ÚNICAMENTE con JSON válido en este formato exacto, sin texto adicional: {\"alimentos\": [{\"nombre\": \"Ciruela\", \"categoria\": \"Frutas\", \"confianza\": 98, \"box\": [120, 50, 480, 320]}]}"
+        val prompt = "Identifica todos los alimentos, frutas y verduras visibles en esta imagen. " +
+            "Devuelve UNA entrada por cada TIPO de alimento (por ejemplo, una sola entrada \"Manzana\" aunque haya 6). " +
+            "El nombre va en español, en singular y genérico. " +
+            "\"categoria\" debe ser UNA de: Frutas, Verduras, Lácteos, Carnes, Granos y cereales, Bebidas, Condimentos y salsas, Otros. " +
+            "\"confianza\" es un entero de 0 a 100. " +
+            "\"cantidad\" es el número de unidades o piezas visibles de ese alimento. " +
+            "\"boxes\" tiene UN recuadro por CADA unidad (tantos como la cantidad), cada uno [ymin, xmin, ymax, xmax] normalizado de 0 a 1000. " +
+            "No inventes alimentos que no se vean con claridad."
 
-        val (code, responseBody) = GeminiClient.ejecutarLlamadaMultimodal(base64Image, prompt, apiKey)
+        val (code, responseBody) = GeminiClient.ejecutarLlamadaMultimodal(base64Image, prompt, apiKey, esquemaRespuesta())
 
         if (code in 200..299) {
             val items = parsearRespuestaGemini(responseBody)
@@ -102,6 +109,11 @@ class EscanerIaViewModel : ViewModel() {
             return
         }
 
+        if (code == 408) {
+            _uiState.value = ScannerUiState.Error(GeminiResult.ErrorTimeout())
+            return
+        }
+
         if (code == 401 || code == 403) {
             _uiState.value = ScannerUiState.Error(GeminiResult.ErrorClaveInvalida())
             return
@@ -113,6 +125,41 @@ class EscanerIaViewModel : ViewModel() {
         }
 
         _uiState.value = ScannerUiState.Error(GeminiResult.ErrorServicioSaturado())
+    }
+
+    /** Esquema JSON obligatorio: la IA siempre responde en el formato exacto que la app sabe leer. */
+    private fun esquemaRespuesta(): JSONObject {
+        val categorias = org.json.JSONArray(listOf(
+            "Frutas", "Verduras", "Lácteos", "Carnes", "Granos y cereales",
+            "Bebidas", "Condimentos y salsas", "Otros"
+        ))
+        val item = JSONObject().apply {
+            put("type", "OBJECT")
+            put("properties", JSONObject().apply {
+                put("nombre", JSONObject().apply { put("type", "STRING") })
+                put("categoria", JSONObject().apply { put("type", "STRING"); put("enum", categorias) })
+                put("confianza", JSONObject().apply { put("type", "INTEGER") })
+                put("cantidad", JSONObject().apply { put("type", "INTEGER") })
+                put("boxes", JSONObject().apply {
+                    put("type", "ARRAY")
+                    put("items", JSONObject().apply {
+                        put("type", "ARRAY")
+                        put("items", JSONObject().apply { put("type", "INTEGER") })
+                    })
+                })
+            })
+            put("required", org.json.JSONArray(listOf("nombre", "categoria", "confianza", "cantidad", "boxes")))
+        }
+        return JSONObject().apply {
+            put("type", "OBJECT")
+            put("properties", JSONObject().apply {
+                put("alimentos", JSONObject().apply {
+                    put("type", "ARRAY")
+                    put("items", item)
+                })
+            })
+            put("required", org.json.JSONArray(listOf("alimentos")))
+        }
     }
 
     private fun parsearRespuestaGemini(resStr: String): List<EscanerIa.DetectedFoodItem> {
@@ -145,19 +192,37 @@ class EscanerIaViewModel : ViewModel() {
                         val item = alimentos.getJSONObject(i)
                         val nombre = item.getString("nombre")
                         val catRaw = if (item.has("categoria") && !item.isNull("categoria")) item.optString("categoria") else null
-                        val confianza = item.getInt("confianza")
-                        val boxArr = item.getJSONArray("box")
-                        val yMin = boxArr.getDouble(0).toFloat()
-                        val xMin = boxArr.getDouble(1).toFloat()
-                        val yMax = boxArr.getDouble(2).toFloat()
-                        val xMax = boxArr.getDouble(3).toFloat()
+                        val confianza = item.optInt("confianza", 80)
 
                         val claveNorm = NeveraUtils.normalizarClave(nombre)
                         val color = colorMap.getOrPut(claveNorm) {
                             boxColors[colorMap.size % boxColors.size]
                         }
 
-                        parsedItems.add(EscanerIa.DetectedFoodItem(nombre, confianza, yMin, xMin, yMax, xMax, color, catRaw))
+                        // Formato agrupado: una entrada por alimento con un recuadro por unidad.
+                        // Se separa pieza por pieza para que el resto de la app funcione igual que antes.
+                        val recuadros = mutableListOf<org.json.JSONArray>()
+                        item.optJSONArray("boxes")?.let { arr ->
+                            for (b in 0 until arr.length()) {
+                                arr.optJSONArray(b)?.takeIf { it.length() >= 4 }?.let { recuadros.add(it) }
+                            }
+                        }
+                        item.optJSONArray("box")?.takeIf { it.length() >= 4 }?.let { recuadros.add(it) } // formato anterior
+
+                        if (recuadros.isEmpty()) {
+                            val unidades = item.optInt("cantidad", 1).coerceIn(1, 50)
+                            repeat(unidades) {
+                                parsedItems.add(EscanerIa.DetectedFoodItem(nombre, confianza, 0f, 0f, 0f, 0f, color, catRaw))
+                            }
+                        } else {
+                            for (boxArr in recuadros) {
+                                val yMin = boxArr.getDouble(0).toFloat()
+                                val xMin = boxArr.getDouble(1).toFloat()
+                                val yMax = boxArr.getDouble(2).toFloat()
+                                val xMax = boxArr.getDouble(3).toFloat()
+                                parsedItems.add(EscanerIa.DetectedFoodItem(nombre, confianza, yMin, xMin, yMax, xMax, color, catRaw))
+                            }
+                        }
                     }
                 }
             }

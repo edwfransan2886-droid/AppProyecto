@@ -93,7 +93,7 @@ public class PlanDiaWorker extends Worker {
         );
 
         NotificationCompat.Builder builder = new NotificationCompat.Builder(context, NotificationScheduler.CHANNEL_ID)
-                .setSmallIcon(R.drawable.cocinero)
+                .setSmallIcon(R.drawable.ic_notificacion)
                 .setContentTitle(context.getString(R.string.notif_plan_title))
                 .setContentText(context.getString(R.string.notif_plan_body))
                 .setPriority(NotificationCompat.PRIORITY_DEFAULT)

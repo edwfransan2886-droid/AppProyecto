@@ -400,7 +400,7 @@ public class Perfil extends AppCompatActivity {
             chip.setChipIconTintResource(R.color.white);
         } else {
             chip.setChipBackgroundColorResource(R.color.light_green);
-            chip.setTextColor(ContextCompat.getColor(this, R.color.dark_green));
+            chip.setTextColor(ContextCompat.getColor(this, R.color.green_text_strong));
             chip.setCheckedIconVisible(false);
         }
     }

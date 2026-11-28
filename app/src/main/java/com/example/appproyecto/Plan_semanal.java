@@ -85,6 +85,38 @@ public class Plan_semanal extends AppCompatActivity {
         tvSummaryMeals = findViewById(R.id.tv_summary_meals);
         tvSummaryRecipes = findViewById(R.id.tv_summary_recipes);
         tvSummaryUnplanned = findViewById(R.id.tv_summary_unplanned);
+        mostrarFechasDeLaSemana();
+    }
+
+    /** Escribe el número de cada día (Lun 16, Mar 17…) y el rango de la semana actual. */
+    private void mostrarFechasDeLaSemana() {
+        Locale es = Locale.forLanguageTag("es");
+        Calendar lunes = Calendar.getInstance();
+        lunes.add(Calendar.DAY_OF_MONTH, -(obtenerDiaHoy() - 1));
+        Calendar domingo = (Calendar) lunes.clone();
+        domingo.add(Calendar.DAY_OF_MONTH, 6);
+
+        int[] numIds = {R.id.tv_num_1, R.id.tv_num_2, R.id.tv_num_3, R.id.tv_num_4, R.id.tv_num_5, R.id.tv_num_6, R.id.tv_num_7};
+        Calendar dia = (Calendar) lunes.clone();
+        for (int id : numIds) {
+            TextView tv = findViewById(id);
+            if (tv != null) tv.setText(String.valueOf(dia.get(Calendar.DAY_OF_MONTH)));
+            dia.add(Calendar.DAY_OF_MONTH, 1);
+        }
+
+        TextView tvRango = findViewById(R.id.tv_rango_semana);
+        if (tvRango != null) {
+            SimpleDateFormat mes = new SimpleDateFormat("MMMM", es);
+            String rango;
+            if (lunes.get(Calendar.MONTH) == domingo.get(Calendar.MONTH)) {
+                rango = lunes.get(Calendar.DAY_OF_MONTH) + " – " + domingo.get(Calendar.DAY_OF_MONTH)
+                        + " de " + mes.format(domingo.getTime());
+            } else {
+                rango = lunes.get(Calendar.DAY_OF_MONTH) + " de " + mes.format(lunes.getTime()) + " – "
+                        + domingo.get(Calendar.DAY_OF_MONTH) + " de " + mes.format(domingo.getTime());
+            }
+            tvRango.setText(rango);
+        }
     }
 
     private void setupDaySelectorClicks() {
@@ -169,44 +201,34 @@ public class Plan_semanal extends AppCompatActivity {
             }
         }
 
-        for (int i = 1; i <= 7; i++) {
-            int dayLayoutId;
-            int tvId;
-            int dotId;
-            switch (i) {
-                case 1: dayLayoutId = R.id.day_1; tvId = R.id.tv_day_1; dotId = R.id.dot_1; break;
-                case 2: dayLayoutId = R.id.day_2; tvId = R.id.tv_day_2; dotId = R.id.dot_2; break;
-                case 3: dayLayoutId = R.id.day_3; tvId = R.id.tv_day_3; dotId = R.id.dot_3; break;
-                case 4: dayLayoutId = R.id.day_4; tvId = R.id.tv_day_4; dotId = R.id.dot_4; break;
-                case 5: dayLayoutId = R.id.day_5; tvId = R.id.tv_day_5; dotId = R.id.dot_5; break;
-                case 6: dayLayoutId = R.id.day_6; tvId = R.id.tv_day_6; dotId = R.id.dot_6; break;
-                default: dayLayoutId = R.id.day_7; tvId = R.id.tv_day_7; dotId = R.id.dot_7; break;
-            }
+        int verde = ContextCompat.getColor(this, R.color.primary_green);
+        int blanco = ContextCompat.getColor(this, R.color.white);
+        int[] dayIds = {R.id.day_1, R.id.day_2, R.id.day_3, R.id.day_4, R.id.day_5, R.id.day_6, R.id.day_7};
+        int[] tvIds = {R.id.tv_day_1, R.id.tv_day_2, R.id.tv_day_3, R.id.tv_day_4, R.id.tv_day_5, R.id.tv_day_6, R.id.tv_day_7};
+        int[] numIds = {R.id.tv_num_1, R.id.tv_num_2, R.id.tv_num_3, R.id.tv_num_4, R.id.tv_num_5, R.id.tv_num_6, R.id.tv_num_7};
+        int[] dotIds = {R.id.dot_1, R.id.dot_2, R.id.dot_3, R.id.dot_4, R.id.dot_5, R.id.dot_6, R.id.dot_7};
 
-            View dayView = findViewById(dayLayoutId);
-            TextView tvDay = findViewById(tvId);
-            View dotView = findViewById(dotId);
+        for (int i = 1; i <= 7; i++) {
+            View dayView = findViewById(dayIds[i - 1]);
+            TextView tvDay = findViewById(tvIds[i - 1]);
+            TextView tvNum = findViewById(numIds[i - 1]);
+            View dotView = findViewById(dotIds[i - 1]);
 
             boolean isSelected = (i == selectedDia);
+            int colorTexto = isSelected ? verde : blanco;
+
             if (dayView != null) {
-                if (isSelected) {
-                    dayView.setBackgroundResource(R.drawable.day_selected_bg);
-                } else {
-                    dayView.setBackgroundColor(ContextCompat.getColor(this, R.color.dark_green));
-                }
+                dayView.setBackgroundResource(isSelected ? R.drawable.day_selected_bg : R.drawable.dia_pill_normal);
             }
-
             if (tvDay != null) {
-                if (isSelected) {
-                    tvDay.setTextColor(ContextCompat.getColor(this, R.color.dark_green));
-                    tvDay.setTypeface(null, Typeface.BOLD);
-                } else {
-                    tvDay.setTextColor(ContextCompat.getColor(this, R.color.white));
-                    tvDay.setTypeface(null, Typeface.NORMAL);
-                }
+                tvDay.setTextColor(colorTexto);
+                tvDay.setTypeface(null, isSelected ? Typeface.BOLD : Typeface.NORMAL);
             }
-
+            if (tvNum != null) {
+                tvNum.setTextColor(colorTexto);
+            }
             if (dotView != null) {
+                dotView.setBackgroundResource(isSelected ? R.drawable.day_indicator_dot : R.drawable.punto_dia_blanco);
                 dotView.setVisibility(diasConRecetas.contains(i) ? View.VISIBLE : View.INVISIBLE);
             }
         }
@@ -361,7 +383,7 @@ public class Plan_semanal extends AppCompatActivity {
         }
 
         LayoutInflater inflater = LayoutInflater.from(this);
-        SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy HH:mm", Locale.forLanguageTag("es"));
+        SimpleDateFormat sdf = new SimpleDateFormat("d MMM", Locale.forLanguageTag("es"));
 
         for (DataSnapshot itemSnap : planesDelDia) {
             String key = itemSnap.getKey();
@@ -383,7 +405,7 @@ public class Plan_semanal extends AppCompatActivity {
 
             if (tvTitle != null) tvTitle.setText(nombre);
             if (tvDate != null) {
-                String dateStr = fecha != null ? sdf.format(new Date(fecha)) : "";
+                String dateStr = fecha != null ? "Agregada el " + sdf.format(new Date(fecha)).replace(".", "") : "";
                 tvDate.setText(dateStr);
             }
 

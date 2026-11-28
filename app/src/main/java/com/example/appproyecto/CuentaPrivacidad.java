@@ -160,70 +160,31 @@ public class CuentaPrivacidad extends AppCompatActivity {
             return;
         }
 
-        int paddingPx = (int) (16 * getResources().getDisplayMetrics().density);
-        LinearLayout layout = new LinearLayout(this);
-        layout.setOrientation(LinearLayout.VERTICAL);
-        layout.setPadding(paddingPx, paddingPx / 2, paddingPx, 0);
-
-        TextInputLayout currentLayout = new TextInputLayout(this);
-        currentLayout.setBoxBackgroundMode(TextInputLayout.BOX_BACKGROUND_OUTLINE);
-        currentLayout.setBoxCornerRadii(24, 24, 24, 24);
-        currentLayout.setHint(getString(R.string.label_current_password));
-        currentLayout.setPasswordVisibilityToggleEnabled(true);
-
-        TextInputEditText currentEdit = new TextInputEditText(currentLayout.getContext());
-        currentEdit.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);
-        currentLayout.addView(currentEdit);
-
-        TextInputLayout newLayout = new TextInputLayout(this);
-        newLayout.setBoxBackgroundMode(TextInputLayout.BOX_BACKGROUND_OUTLINE);
-        newLayout.setBoxCornerRadii(24, 24, 24, 24);
-        newLayout.setHint(getString(R.string.label_new_password));
-        newLayout.setHelperText(getString(R.string.hint_password_min));
-        newLayout.setPasswordVisibilityToggleEnabled(true);
-        newLayout.setPadding(0, paddingPx / 2, 0, 0);
-
-        TextInputEditText newEdit = new TextInputEditText(newLayout.getContext());
-        newEdit.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);
-        newLayout.addView(newEdit);
-
-        layout.addView(currentLayout);
-        layout.addView(newLayout);
-
+        // Verificación por correo: se envía un enlace seguro para crear la nueva contraseña
+        String correo = user.getEmail();
+        if (correo == null || correo.isEmpty()) return;
         new MaterialAlertDialogBuilder(this)
                 .setTitle(R.string.change_password_title)
-                .setView(layout)
-                .setPositiveButton(R.string.btn_save, (dialog, which) -> {
-                    String currentPass = currentEdit.getText() != null ? currentEdit.getText().toString().trim() : "";
-                    String newPass = newEdit.getText() != null ? newEdit.getText().toString().trim() : "";
-
-                    if (currentPass.isEmpty()) {
-                        Snackbar.make(findViewById(R.id.main), "Ingresa tu contraseña actual", Snackbar.LENGTH_SHORT).show();
+                .setMessage(getString(R.string.cambiar_contrasena_mensaje, VerificacionCorreo.ocultarCorreo(correo)))
+                .setNegativeButton(R.string.btn_cancel, null)
+                .setPositiveButton(R.string.enviar_enlace, (dialog, which) -> {
+                    if (!AvisoConexion.hayInternetVerificado()) {
+                        AvisoConexion.mostrarSinConexion(CuentaPrivacidad.this);
                         return;
                     }
-                    if (newPass.length() < 8) {
-                        Snackbar.make(findViewById(R.id.main), "La nueva contraseña debe tener al menos 8 caracteres", Snackbar.LENGTH_SHORT).show();
-                        return;
-                    }
-
-                    if (user.getEmail() == null) return;
-                    AuthCredential credential = EmailAuthProvider.getCredential(user.getEmail(), currentPass);
-                    user.reauthenticate(credential).addOnCompleteListener(task -> {
+                    FirebaseAuth auth = FirebaseAuth.getInstance();
+                    auth.setLanguageCode("es");
+                    auth.sendPasswordResetEmail(correo).addOnCompleteListener(task -> {
                         if (task.isSuccessful()) {
-                            user.updatePassword(newPass).addOnCompleteListener(task2 -> {
-                                if (task2.isSuccessful()) {
-                                    Snackbar.make(findViewById(R.id.main), getString(R.string.snack_password_updated), Snackbar.LENGTH_SHORT).show();
-                                } else {
-                                    String msg = task2.getException() != null ? task2.getException().getMessage() : "Error al actualizar contraseña";
-                                    Snackbar.make(findViewById(R.id.main), msg, Snackbar.LENGTH_SHORT).show();
-                                }
-                            });
+                            Snackbar.make(findViewById(R.id.main), R.string.enlace_enviado, Snackbar.LENGTH_LONG)
+                                    .setBackgroundTint(androidx.core.content.ContextCompat.getColor(this, R.color.primary_green))
+                                    .setTextColor(androidx.core.content.ContextCompat.getColor(this, R.color.white))
+                                    .show();
                         } else {
-                            Snackbar.make(findViewById(R.id.main), "La contraseña actual es incorrecta", Snackbar.LENGTH_SHORT).show();
+                            Snackbar.make(findViewById(R.id.main), R.string.enlace_error, Snackbar.LENGTH_LONG).show();
                         }
                     });
                 })
-                .setNegativeButton(R.string.btn_cancel, null)
                 .show();
     }
 

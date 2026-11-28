@@ -2,13 +2,16 @@ package com.example.appproyecto;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.text.Editable;
 import android.text.TextUtils;
+import android.text.TextWatcher;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.ViewTreeObserver;
 import android.view.inputmethod.EditorInfo;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.EditText;
+import android.widget.GridLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
@@ -53,6 +56,8 @@ public class agregar_manualmente extends AppCompatActivity {
 
     private String selectedManualCategory = "Sin categoría";
     private String selectedManualUnit = "uds";
+    private View iconoManualSeleccionado;
+    private String nombreIconoSeleccionado;
 
     private int selectedCardId = -1;
     private final Map<Integer, ProductState> productStates = new HashMap<>();
@@ -143,6 +148,7 @@ public class agregar_manualmente extends AppCompatActivity {
         chipManualL = findViewById(R.id.chip_manual_L);
 
         btnSaveManual = findViewById(R.id.btn_save_manual);
+        initIconGrid();
 
         if (etManualName != null) {
             etManualName.setOnEditorActionListener((v, actionId, event) -> {
@@ -186,6 +192,48 @@ public class agregar_manualmente extends AppCompatActivity {
 
         if (btnSaveManual != null) {
             btnSaveManual.setOnClickListener(v -> guardarProductoManual());
+        }
+    }
+
+    /** Cuadrícula "Elige un icono": al tocar uno se marca y escribe su nombre en el campo. */
+    private void initIconGrid() {
+        GridLayout grid = findViewById(R.id.grid_iconos_manual);
+        if (grid == null) return;
+        for (int i = 0; i < grid.getChildCount(); i++) {
+            View icono = grid.getChildAt(i);
+            if (icono.getTag() instanceof String) {
+                icono.setOnClickListener(v -> seleccionarIconoManual(v));
+            }
+        }
+        if (etManualName != null) {
+            etManualName.addTextChangedListener(new TextWatcher() {
+                @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) { }
+                @Override public void onTextChanged(CharSequence s, int start, int before, int count) { }
+                @Override
+                public void afterTextChanged(Editable s) {
+                    // Si el usuario escribe otro nombre, se quita la marca del icono
+                    if (iconoManualSeleccionado != null && nombreIconoSeleccionado != null
+                            && !nombreIconoSeleccionado.equalsIgnoreCase(s.toString().trim())) {
+                        iconoManualSeleccionado.setBackgroundResource(R.drawable.ingredient_item_background);
+                        iconoManualSeleccionado = null;
+                        nombreIconoSeleccionado = null;
+                    }
+                }
+            });
+        }
+    }
+
+    private void seleccionarIconoManual(View icono) {
+        if (iconoManualSeleccionado != null) {
+            iconoManualSeleccionado.setBackgroundResource(R.drawable.ingredient_item_background);
+        }
+        icono.setBackgroundResource(R.drawable.filter_chip_active);
+        String nombre = (String) icono.getTag();
+        nombreIconoSeleccionado = nombre;
+        iconoManualSeleccionado = icono;
+        if (etManualName != null) {
+            etManualName.setText(nombre);
+            etManualName.setSelection(nombre.length());
         }
     }
 
